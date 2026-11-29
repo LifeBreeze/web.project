@@ -63,7 +63,7 @@ function buildChrome() {
   head.className = 'head';
   head.innerHTML = '<div class="wrap">' + logoHTML() +
     '<nav aria-label="주 메뉴" style="height:100%"><ul class="gnb">' + gnb + '</ul></nav>' +
-    '<div class="head-cta"><a class="tel-pill" href="tel:' + PHONE + '" aria-label="상담 전화 ' + PHONE + '">' + ICON.phone + PHONE + '</a>' +
+    '<div class="head-cta"><a class="tel-pill" href="contact.html?kind=협약#inquiry">협약 문의 <span class="arr">→</span></a>' +
     '<div class="lang" role="group" aria-label="언어 선택"><button type="button" data-l="ko" aria-pressed="' + (LANG === 'ko') + '" lang="ko">KR</button><span aria-hidden="true"></span><button type="button" data-l="en" aria-pressed="' + (LANG === 'en') + '" lang="en">EN</button></div></div>' +
     '<button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div>';
 
