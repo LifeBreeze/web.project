@@ -63,7 +63,7 @@ function buildChrome() {
   head.className = 'head';
   head.innerHTML = '<div class="wrap">' + logoHTML() +
     '<nav aria-label="주 메뉴" style="height:100%"><ul class="gnb">' + gnb + '</ul></nav>' +
-    '<div class="head-cta"><a class="tel-pill" href="contact.html#inquiry">견적·협약 문의 <span class="arr">→</span></a>' +
+    '<div class="head-cta"><a class="tel-pill" href="contact.html#inquiry">견적 · 협약 문의 <span class="arr">→</span></a>' +
     '<div class="lang" role="group" aria-label="언어 선택"><button type="button" data-l="ko" aria-pressed="' + (LANG === 'ko') + '" lang="ko">KR</button><span aria-hidden="true"></span><button type="button" data-l="en" aria-pressed="' + (LANG === 'en') + '" lang="en">EN</button></div></div>' +
     '<button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div>';
 
@@ -86,6 +86,15 @@ function buildChrome() {
     '<p class="disc"><b>비공식 리디자인 시안</b> — 웹 수업 과제로 (주)펜테크 사이트의 내용을 그대로 두고 구성과 디자인만 새로 짠 화면입니다. 글과 사진의 저작권은 (주)펜테크에 있으며, 이 페이지의 문의 폼은 실제로 아무것도 보내지 않습니다. 원본: <a href="https://www.pentech.kr/kor/main/" target="_blank" rel="noopener">pentech.kr</a></p>' +
     '</div>';
   document.body.appendChild(foot);
+
+  /* 빠른 메뉴: 맨 위로 버튼 위에 자료실 · 진단문의 · 전화 (PC 만, 휴대폰은 아래 띠가 대신) */
+  var quick = document.createElement('nav');
+  quick.className = 'quick'; quick.setAttribute('aria-label', '빠른 메뉴');
+  quick.innerHTML =
+    '<a href="spec.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>자료실</span></a>' +
+    '<a href="contact.html#inquiry"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.5h-9l-4.5 3.5v-3.5h-1.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>진단문의</span></a>' +
+    '<a href="tel:1599-7041"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8l2.4.4 1.2 3.7-1.9 1.6a12.5 12.5 0 0 0 5.6 5.6l1.6-1.9 3.7 1.2.4 2.4c.1.9-.6 1.7-1.5 1.8C10.6 19.2 4.8 13.4 5.4 5.3c.1-.9.9-1.6 1.8-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>전화</span></a>';
+  document.body.appendChild(quick);
 
   var top = document.createElement('button');
   top.className = 'to-top'; top.setAttribute('aria-label', '맨 위로'); top.innerHTML = ICON.up;

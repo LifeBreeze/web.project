@@ -230,7 +230,7 @@ function initSpec() {
 
   /* 시방서 미리보기: 우리 사이트에 둔 PDF 를 PDF.js 로 쪽마다 그려 창 안에서 바로 보여 줌.
      (브라우저에 PDF 보기 기능이 없어도 되고, PDF.js 를 못 받아 오면 원래 사이트 파일을 새 창으로 엶) */
-  var pdfDlg = $('#pdfDlg'), pdfBody = $('#pdfBody'), pdfStatus = $('#pdfStatus'), pdfToken = 0;
+  var pdfDlg = $('#pdfDlg'), pdfBody = $('#pdfBody'), pdfStatus = $('#pdfStatus'), pdfToken = 0, pdfUrl = '', pdfKeep = -1;
   var PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
   function loadPdfJs(ok, fail) {
     if (window.pdfjsLib) return ok();
@@ -254,6 +254,7 @@ function initSpec() {
           cv.style.width = Math.floor(vp.width / dpr) + 'px'; cv.style.height = Math.floor(vp.height / dpr) + 'px';
           cv.setAttribute('aria-label', i + ' / ' + n);
           pdfBody.appendChild(cv);
+          if (pdfKeep >= 0) { var goal = pdfKeep * pdfBody.scrollHeight; if (goal <= pdfBody.scrollHeight - pdfBody.clientHeight || i === n) { pdfBody.scrollTop = goal; pdfKeep = -1; } }
           pdfStatus.textContent = i + ' / ' + n;
           return page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () { i++; next(); });
         });
@@ -266,13 +267,57 @@ function initSpec() {
     var url = b.getAttribute('data-preview'), title = b.getAttribute('data-title'), orig = b.getAttribute('data-orig');
     $('#pdfOpen').href = url; $('#pdfDl').href = url; $('#pdfDl').setAttribute('download', title.replace(/[\\/:*?"<>|]/g, '') + '.pdf');
     $('#pdfTitle').textContent = title;
+    pdfUrl = url; pdfKeep = -1; pdfDlg.classList.remove('is-max'); pdfDlg.removeAttribute('style'); setMaxLabel();
     pdfBody.innerHTML = ''; pdfBody.scrollTop = 0; pdfStatus.textContent = T('불러오는 중…');
     var token = ++pdfToken;
     if (pdfDlg.showModal) pdfDlg.showModal(); else pdfDlg.setAttribute('open', '');
     loadPdfJs(function () { renderPdf(url, token); }, function () { window.open(orig, '_blank', 'noopener'); pdfDlg.close(); });
   });
-  pdfDlg.addEventListener('click', function (e) { if (e.target === pdfDlg || e.target.closest('[data-close]')) pdfDlg.close(); });
+  var pdfJustDragged = false, pdfDownOut = false;
+  pdfDlg.addEventListener('pointerdown', function (e) { pdfDownOut = e.target === pdfDlg; });
+  pdfDlg.addEventListener('click', function (e) { if (pdfJustDragged) { pdfJustDragged = false; return; } if ((e.target === pdfDlg && pdfDownOut) || e.target.closest('[data-close]')) pdfDlg.close(); });
   pdfDlg.addEventListener('close', function () { pdfToken++; pdfBody.innerHTML = ''; });
+
+  /* 미리보기 창 옮기기 · 크기 바꾸기 (PC): 위쪽 제목 줄을 끌면 이동, 오른쪽 아래 모서리를 끌면 크기 조절, 버튼으로 크게 / 원래 크기 */
+  var pdfMax = $('#pdfMax'), pdfGrip = document.createElement('span');
+  pdfGrip.className = 'pdf-grip'; pdfGrip.setAttribute('aria-hidden', 'true'); pdfDlg.appendChild(pdfGrip);
+  function setMaxLabel() { var on = pdfDlg.classList.contains('is-max'), t = T(on ? '원래 크기' : '창 크게'); pdfMax.setAttribute('aria-label', t); pdfMax.title = t; pdfMax.classList.toggle('on', on); }
+  function pdfRedraw() {
+    if (!pdfUrl || !window.pdfjsLib) return;
+    pdfKeep = pdfBody.scrollHeight ? pdfBody.scrollTop / pdfBody.scrollHeight : 0;
+    pdfBody.innerHTML = ''; renderPdf(pdfUrl, ++pdfToken);
+  }
+  function pdfDrag(e, mode) {
+    if (e.button !== 0 || window.matchMedia('(max-width: 760px)').matches) return;
+    e.preventDefault();
+    var r = pdfDlg.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, w0 = r.width;
+    pdfDlg.classList.remove('is-max'); setMaxLabel();
+    pdfDlg.style.cssText = 'margin:0;right:auto;bottom:auto;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    pdfDlg.classList.add('is-dragging');
+    function mv(ev) {
+      var dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (mode === 'move') {
+        pdfDlg.style.left = Math.min(Math.max(r.left + dx, 100 - r.width), innerWidth - 100) + 'px';
+        pdfDlg.style.top = Math.min(Math.max(r.top + dy, 0), innerHeight - 70) + 'px';
+      } else {
+        pdfDlg.style.width = Math.min(Math.max(r.width + dx, 420), innerWidth - r.left - 8) + 'px';
+        pdfDlg.style.height = Math.min(Math.max(r.height + dy, 320), innerHeight - r.top - 8) + 'px';
+      }
+    }
+    function up() {
+      removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+      pdfDlg.classList.remove('is-dragging');
+      pdfJustDragged = true; setTimeout(function () { pdfJustDragged = false; }, 0);
+      if (mode === 'size' && Math.abs(pdfDlg.getBoundingClientRect().width - w0) > 20) pdfRedraw();
+    }
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  }
+  $('.pdf-head', pdfDlg).addEventListener('pointerdown', function (e) { if (!e.target.closest('a, button')) pdfDrag(e, 'move'); });
+  pdfGrip.addEventListener('pointerdown', function (e) { pdfDrag(e, 'size'); });
+  pdfMax.addEventListener('click', function () {
+    var on = !pdfDlg.classList.contains('is-max');
+    pdfDlg.removeAttribute('style'); pdfDlg.classList.toggle('is-max', on); setMaxLabel(); pdfRedraw();
+  });
 }
 
 
