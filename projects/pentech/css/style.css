@@ -1096,7 +1096,7 @@ body[data-page="home"] .tel-pill:hover { background: #e4e8ef; }
 /* ─────────── 큰 화면 3장 · 스크롤하면 반투명 유리 헤더 ─────────── */
 /* 큰 화면 3장: 각각 같은 크기, 위로 이동하면 헤더 바로 아래에 딱 맞게 멈춤 */
 .hero { scroll-margin-top: var(--head-h); }
-.hero-2 .hero-card { background-image: url("../images/hd/main/s01_02_pc.webp?v=2"); }
+.hero-2 .hero-card { background-image: url("../images/hd/main/hero-aireka.webp?v=1"); }
 .hero-3 .hero-card { background-image: url("../images/hd/main/s01_03_pc.webp?v=2"); }
 .hero-2 .hero-card::before, .hero-3 .hero-card::before { background: linear-gradient(180deg, rgba(8,24,70,.7) 0%, rgba(8,24,70,.2) 34%, rgba(8,24,70,.05) 52%, rgba(8,24,70,.78) 100%); }
 .hero h2.hero-words { position: absolute; left: 0; right: 0; bottom: clamp(26px, 4vw, 58px); margin: 0; padding: 0 clamp(28px, 5vw, 76px);
@@ -1143,7 +1143,7 @@ body[data-page="home"] .head.scrolled { background: transparent; box-shadow: non
 .hero-viewport:active { cursor: grabbing; }
 .hero-track { display: flex; transition: transform .7s cubic-bezier(.22,.7,.2,1); will-change: transform; }
 .hero-track .hero-card { flex: 0 0 100%; min-width: 0; border-radius: 0; }
-.hero-card.hero-2 { background-image: url("../images/hd/main/s01_02_pc.webp?v=2"); }
+.hero-card.hero-2 { background-image: url("../images/hd/main/hero-aireka.webp?v=1"); }
 .hero-card.hero-3 { background-image: url("../images/hd/main/s01_03_pc.webp?v=2"); }
 .hero-card.hero-2::before, .hero-card.hero-3::before { background: linear-gradient(180deg, rgba(8,24,70,.7) 0%, rgba(8,24,70,.2) 34%, rgba(8,24,70,.05) 52%, rgba(8,24,70,.78) 100%); }
 /* 넘어올 때 큰 글씨 세 마디가 아래서 살짝 올라옴 */
@@ -2273,3 +2273,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
   .hx-desc li + li { margin-top: 22px; }
   .hx-content { padding-bottom: 40px; }
 }
+
+/* 홈 2번 슬라이드: 에어레카 드론 사진 (드론이 오른쪽, 왼쪽 벽 위에 글) */
+.hero-card.hero-2 { background-position: center 35%; }
+@media (max-width: 760px) { .hero-card.hero-2 { background-position: 68% 30%; } }
