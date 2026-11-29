@@ -1,5 +1,10 @@
 /* 보정본(2배 확대 + 선명도 보정)이 있는 사진 목록: 원래 주소(IMG 뒤쪽) → images/hd/ 아래 같은 경로 */
 var HD_IMG = {
+"technology/list_01/s01_bg.webp": 1,
+"technology/list_02/s01_bg.webp": 1,
+"technology/list_03/s01_bg.webp": 1,
+"technology/list_04/s01_bg.webp": 1,
+"technology/list_05/s01_bg.webp": 1,
 "technology/list_01/02.webp": 1,
 "technology/list_01/03.webp": 1,
 "technology/list_01/06.webp": 1,

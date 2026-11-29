@@ -12,7 +12,7 @@ window.initPage = function () {
   function cols(n) { var c = '<colgroup>'; for (var i = 0; i < n; i++) c += '<col>'; return c + '</colgroup>'; }
 
   /* 머리: 글은 종이 칸, 사진은 옆 칸 */
-  h += '<section class="page-head" style="--banner:url(\'' + t.banner + '\')"><div class="wrap"><div>' +
+  h += '<section class="page-head" style="--banner:url(\'' + new URL(hd(t.banner), location.href).href + '\')"><div class="wrap"><div>' +
     '<nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span><a href="tech.html?id=roof">기술공법</a></span><span>' + t.name + '</span></nav>' +
     '<h1 class="rv-h"><small>' + t.en.toUpperCase() + ' · ' + t.area + '</small>' + t.name + '</h1>' +
     '<p class="lead rv-h">' + esc(t.lead) + '</p>' +

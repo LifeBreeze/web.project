@@ -279,3 +279,11 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.lang button');
   if (b && b.getAttribute('aria-pressed') !== 'true') setLang(b.getAttribute('data-l'));
 });
+
+/* 배너 사진(--banner)이 상대 주소면 css/ 폴더 기준으로 풀려서 안 보임 → 페이지 기준 절대 주소로 바꿔 둔다 */
+(function () {
+  document.querySelectorAll('[style*="--banner"]').forEach(function (el) {
+    var m = /url\(['"]?([^'")]+)/.exec(el.style.getPropertyValue('--banner'));
+    if (m && !/^[a-z][a-z0-9+.-]*:/i.test(m[1])) el.style.setProperty('--banner', "url('" + new URL(m[1], location.href).href + "')");
+  });
+})();
