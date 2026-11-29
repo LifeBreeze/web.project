@@ -2177,3 +2177,8 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 @media (max-width: 760px) {
   body[data-page] .page-head { margin: var(--head-h) 8px 0; border-radius: 18px; }
 }
+/* 하위 페이지 배너 세로 길이 늘림 (PC · 태블릿) */
+@media (min-width: 761px) {
+  body[data-page] .page-head { min-height: clamp(500px, 38vw, 620px); }
+  body[data-page] .page-head.slim { min-height: clamp(420px, 31vw, 520px); }
+}
