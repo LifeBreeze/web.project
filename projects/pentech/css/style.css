@@ -2195,3 +2195,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
     min-height: 520px; max-height: 900px;
   }
 }
+/* 하위 페이지 배너: 왼쪽은 진하게, 오른쪽으로 갈수록 사진이 그대로 보이게 (글씨가 잘 보이도록) */
+@media (min-width: 761px) {
+  .page-head::before { background: linear-gradient(90deg, rgba(10,16,28,.84) 0%, rgba(10,16,28,.66) 28%, rgba(10,16,28,.3) 52%, rgba(10,16,28,0) 74%); }
+}
