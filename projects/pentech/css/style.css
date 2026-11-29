@@ -2155,3 +2155,12 @@ body[data-page="home"] .hero .hero-copy { bottom: 0; }
 /* 같은 검정이 나오던 다른 버튼의 마우스 올림 상태도 남색 */
 .btn-line:hover, .btn-light:hover, .cta .btn-line:hover, .cta .btn-light:hover, .co-jump .chip:hover,
 .loc-links a:hover, .loc-links button:hover, .loc-links a:focus-visible, .loc-links button:focus-visible { background: #171c61; border-color: #171c61; color: #fff; }
+
+/* 진한 남색 칠 → 연한 남색 바탕 + 남색 글씨 (공법 공정 보기: 선택 칩 · 사진 위 1차 표시 · 지금 단계 · 다음 단계 버튼) */
+:root { --navy-soft: #e6e8f5; --navy-soft-2: #d7dbef; }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--navy-soft); border-color: var(--navy-soft); color: #171c61; }
+.pv-badge { background: var(--navy-soft); color: #171c61; }
+.pv-steps button[aria-current="step"] { background: var(--navy-soft); color: #171c61; }
+.pv-steps button[aria-current="step"] .tg, .pv-steps li.done button[aria-current="step"] .tg { color: #171c61; }
+.btn-ink { background: var(--navy-soft); color: #171c61; }
+.btn-ink:hover { background: var(--navy-soft-2); color: #171c61; }
