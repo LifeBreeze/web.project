@@ -39,7 +39,8 @@ var TECH = [
       ],
       fields: '지붕 슁글(박공), 슬라브, 기와, 칼라 강판, 파라펫',
       diagram: true,
-      image: [IMG + 'technology/list_01/01_kor.webp', '루프가드 7공정 단면']
+      image: [IMG + 'technology/list_01/01_kor.webp', '루프가드 7공정 단면'],
+      imageEn: IMG + 'technology/list_01/01_eng.webp'   // 영어 화면: 원본 사이트의 영어판 도해
     },
     compare: {
       title: '다른 공법과 무엇이 다른가요?',

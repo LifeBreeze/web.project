@@ -59,7 +59,7 @@ window.initPage = function () {
   h += '<section class="sec" id="keys"><div class="wrap"><div class="sec-head rv" style="margin-bottom:28px"><div>' + eb('핵심 기술') +
     '<h2 class="h2">' + t.name + ' 핵심 기술 요소<small class="en">(Key Technology)</small></h2>' +
     '<p class="fields-line">적용 분야: ' + esc(md.fields) + '</p></div></div>';
-  if (md.diagram) h += '<figure class="diagram rv">' + ph(md.image[0], md.image[1], 'diagram') + '</figure>';
+  if (md.diagram) h += '<figure class="diagram rv">' + ph((window.LANG === 'en' && md.imageEn) || md.image[0], md.image[1], 'diagram') + '</figure>';
   h += '<div class="keys">' + t.keys.map(function (k) {
       return '<article class="key rv"><h3>' + esc(k[0]) + '<small>(' + esc(k[1]) + ')</small></h3>' +
         '<ul class="dots">' + k[2].map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></article>';
