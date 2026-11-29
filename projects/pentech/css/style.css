@@ -2199,3 +2199,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 @media (min-width: 761px) {
   .page-head::before { background: linear-gradient(90deg, rgba(10,16,28,.84) 0%, rgba(10,16,28,.66) 28%, rgba(10,16,28,.3) 52%, rgba(10,16,28,0) 74%); }
 }
+/* 하위 페이지 배너 글: 홈 첫 화면 글과 같은 왼쪽 여백으로 (배너 안쪽 왼쪽 끝에서 6vw, 최대 110px) */
+@media (min-width: 761px) {
+  body[data-page] .page-head .wrap { max-width: none; margin: 0; padding: 0 clamp(32px, 6vw, 110px); }
+}
