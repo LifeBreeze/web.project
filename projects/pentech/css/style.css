@@ -2187,3 +2187,11 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 @media (min-width: 761px) {
   body[data-page] .page-head, body[data-page] .page-head.slim { min-height: clamp(420px, 31vw, 520px); padding: 48px 0; }
 }
+/* 하위 페이지 배너: 헤더 아래로 48px 내려 놓고, 첫 화면을 꽉 채우는 같은 높이 (아래 내용이 첫 화면에 안 보이게) */
+@media (min-width: 761px) {
+  body[data-page] .page-head, body[data-page] .page-head.slim {
+    margin-top: calc(var(--head-h) + 48px);
+    height: calc(100vh - var(--head-h) - 48px); height: calc(100svh - var(--head-h) - 48px);
+    min-height: 520px; max-height: 900px;
+  }
+}
