@@ -2182,3 +2182,12 @@ body[data-page] .page-head.slim { padding-top: 48px; }
   body[data-page] .page-head { min-height: clamp(500px, 38vw, 620px); }
   body[data-page] .page-head.slim { min-height: clamp(420px, 31vw, 520px); }
 }
+
+/* 하위 페이지 배너: 모든 페이지 같은 높이 + 글은 가운데 정렬 */
+@media (min-width: 761px) {
+  body[data-page] .page-head, body[data-page] .page-head.slim { min-height: clamp(420px, 31vw, 520px); padding: 48px 0; }
+}
+body[data-page] .page-head .wrap > div { max-width: 880px; margin: 0 auto; text-align: center; }
+body[data-page] .page-head .crumb { justify-content: center; }
+body[data-page] .page-head .lead { margin-left: auto; margin-right: auto; }
+body[data-page] .page-head .define { border-left: 0; border-radius: 14px; text-align: center; }
