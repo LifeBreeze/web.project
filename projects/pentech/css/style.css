@@ -2322,3 +2322,8 @@ body[data-page] .page-head.slim { padding-top: 48px; }
   .pager button { min-width: 34px; height: 34px; font-size: 14px; }
   .h2 small.en { font-size: 12px; }
 }
+
+/* 옥상남TV 채널 버튼: 뒤에 옥상남 캐릭터를 흐리게 */
+.btn-roofman { position: relative; overflow: hidden; isolation: isolate; padding-right: 64px; }
+.btn-roofman::before { content: ""; position: absolute; top: -4px; right: 4px; bottom: -30px; width: 70px; background: url(../images/roofman.webp?v=1) center top / contain no-repeat; filter: blur(.6px); opacity: .45; z-index: -1; transition: opacity .18s, transform .25s; pointer-events: none; }
+.btn-roofman:hover::before { opacity: .7; transform: translateY(-2px); }
