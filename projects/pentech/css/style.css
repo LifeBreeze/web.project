@@ -2312,3 +2312,6 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 /* 기술공법: 데이터 글 안의 줄바꿈(
 )을 그대로 보여 줌 (정의 글 · 문제 원인 설명 · 열화상 증명) */
 .define, #why .lead, .proof p { white-space: pre-line; }
+
+/* 빠른 메뉴 전화 → 고객지원 전화 상자 */
+#call { scroll-margin-top: calc(var(--head-h) + 160px); }

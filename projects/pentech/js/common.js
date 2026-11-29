@@ -93,7 +93,7 @@ function buildChrome() {
   quick.innerHTML =
     '<a href="spec.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>자료실</span></a>' +
     '<a href="contact.html#inquiry"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.5h-9l-4.5 3.5v-3.5h-1.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>진단문의</span></a>' +
-    '<a href="tel:1599-7041"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8l2.4.4 1.2 3.7-1.9 1.6a12.5 12.5 0 0 0 5.6 5.6l1.6-1.9 3.7 1.2.4 2.4c.1.9-.6 1.7-1.5 1.8C10.6 19.2 4.8 13.4 5.4 5.3c.1-.9.9-1.6 1.8-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>전화</span></a>';
+    '<a href="contact.html#call"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8l2.4.4 1.2 3.7-1.9 1.6a12.5 12.5 0 0 0 5.6 5.6l1.6-1.9 3.7 1.2.4 2.4c.1.9-.6 1.7-1.5 1.8C10.6 19.2 4.8 13.4 5.4 5.3c.1-.9.9-1.6 1.8-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>전화</span></a>';
   document.body.appendChild(quick);
 
   var top = document.createElement('button');
