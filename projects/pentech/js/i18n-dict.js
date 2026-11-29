@@ -322,6 +322,7 @@ window.EN_DICT = {
 "펜터가드 외": "Penter Guard & more",
 "블로그 · 유튜브": "Blog · YouTube",
 "견적/협약 문의": "Quote / partnership inquiry",
+"견적·협약 문의": "Quote · partnership",
 "휴대폰 메뉴": "Mobile menu",
 "건물의 상처를 발견하고, 치유하며, 오래도록 지켜냅니다. 지붕부터 외벽, 바닥, 지하주차장까지 — 건설보수 전문 기업 (주)펜테크.": "We find a building's wounds, heal them, and protect them for the long run. From roofs to walls, floors, and underground parking lots — Pentech Co., Ltd., building repair specialists.",
 "찾아오시는 곳": "Find us",
