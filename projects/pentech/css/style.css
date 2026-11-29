@@ -2315,3 +2315,10 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 
 /* 빠른 메뉴 전화 → 고객지원 전화 상자 */
 #call { scroll-margin-top: calc(var(--head-h) + 160px); }
+
+/* 휴대폰 최적화 점검 (11-29): 쪽 번호가 많으면 화면 밖으로 나가던 것 → 단추를 줄이고 줄바꿈 허용 · 아주 작던 (Key Technology) 글씨 키움 */
+@media (max-width: 760px) {
+  .pager { flex-wrap: wrap; gap: 4px; margin-top: 40px; }
+  .pager button { min-width: 34px; height: 34px; font-size: 14px; }
+  .h2 small.en { font-size: 12px; }
+}

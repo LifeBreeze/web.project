@@ -67,6 +67,8 @@ window.EN_DICT = {
 "복지시설 환경 개선 봉사": "Volunteer work improving welfare facilities",
 "정기 봉사 · 후원 프로그램 운영": "Regular volunteering and donation programs",
 "사랑의 파란우산 바로가기 ↗": "Visit Blue Umbrella of Love ↗",
+"사랑의 파란우산 바로가기": "Visit Blue Umbrella of Love",
+"인천 본사 & 기업부설연구소와 제2공장": "Incheon headquarters & R&D center, and second factory",
 "기술로 증명하고,": "Proven by technology,",
 "인증으로 신뢰를 완성합니다": "trust completed by certification",
 "공법 페이지에 적힌 등록 특허 12건과 주요 인증입니다.": "12 registered patents listed on the technology pages, and major certifications.",
