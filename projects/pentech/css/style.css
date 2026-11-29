@@ -2207,3 +2207,9 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 @media (min-width: 761px) {
   body[data-page] .page-head, body[data-page] .page-head.slim { margin-bottom: 48px; }
 }
+
+/* 기술공법 목차 탭 앞에 공법 로고 */
+.toc .wrap { display: flex; align-items: center; }
+.toc-logo { flex: none; display: flex; align-items: center; padding-right: 22px; margin-right: 10px; border-right: 1px solid var(--line); height: 34px; }
+.toc-logo img { height: 34px; width: auto; display: block; }
+@media (max-width: 760px) { .toc-logo { padding-right: 12px; margin-right: 4px; height: 26px; } .toc-logo img { height: 26px; } }

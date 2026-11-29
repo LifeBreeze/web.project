@@ -20,7 +20,8 @@ window.initPage = function () {
 
   /* 페이지 안 목차 */
   var toc = [['why', '왜 문제인가'], ['method', '공법 개요'], ['keys', '핵심 기술'], ['process', '시공 과정'], ['cases', '적용 사례'], ['perf', '성능 · 특허']];
-  h += '<nav class="toc" aria-label="이 페이지 목차"><div class="wrap"><ul>' + toc.map(function (x) { return '<li><a href="#' + x[0] + '">' + x[1] + '</a></li>'; }).join('') + '</ul></div></nav>';
+  var LOGO = { roof: 1, wall: 2, penter: 3, road: 4, poly: 5 };      // 원래 사이트의 공법 로고(images/tech-logo/logoN.svg)
+  h += '<nav class="toc" aria-label="이 페이지 목차"><div class="wrap">' + (LOGO[t.id] ? '<span class="toc-logo"><img src="images/tech-logo/logo' + LOGO[t.id] + '.svg" alt="' + esc(t.name) + ' 로고" height="34"></span>' : '') + '<ul>' + toc.map(function (x) { return '<li><a href="#' + x[0] + '">' + x[1] + '</a></li>'; }).join('') + '</ul></div></nav>';
 
   /* 왜 문제인가 */
   var p = t.problem;
