@@ -2191,7 +2191,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 @media (min-width: 761px) {
   body[data-page] .page-head, body[data-page] .page-head.slim {
     margin-top: calc(var(--head-h) + 48px);
-    height: calc(100vh - var(--head-h) - 48px); height: calc(100svh - var(--head-h) - 48px);
+    height: calc(100vh - var(--head-h) - 96px); height: calc(100svh - var(--head-h) - 96px);   /* 아래도 위와 같은 48px 여백 */
     min-height: 520px; max-height: 900px;
   }
 }
