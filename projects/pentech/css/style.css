@@ -2213,3 +2213,63 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 .toc-logo { flex: none; display: flex; align-items: center; padding-right: 22px; margin-right: 10px; border-right: 1px solid var(--line); height: 34px; }
 .toc-logo img { height: 34px; width: auto; display: block; }
 @media (max-width: 760px) { .toc-logo { padding-right: 12px; margin-right: 4px; height: 26px; } .toc-logo img { height: 26px; } }
+
+/* 연혁 — 원래 펜테크 연혁 모양 (11-29) */
+.hx-head { padding-bottom: 40px; border-bottom: 1px solid #e2e2e2; }
+.hx-head .h2 { margin-top: 12px; }
+.hx { display: flex; align-items: flex-start; gap: 60px; padding-top: 40px; }
+.hx-tab { flex: none; width: 180px; position: sticky; top: calc(var(--head-h) + 100px); }
+.hx-tab li + li { margin-top: 25px; }
+.hx-tab a { font-size: 24px; font-weight: 400; color: var(--ink); opacity: .5; transition: opacity .15s; }
+.hx-tab a:hover { opacity: .8; }
+.hx-tab li.on a { font-weight: 700; opacity: 1; }
+.hx-wrap { flex: 1; min-width: 0; position: relative; }
+.hx-bar { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #e2e2e2; }
+.hx-group { scroll-margin-top: calc(var(--head-h) + 90px); }
+.hx-tit { position: relative; z-index: 3; width: 50%; padding-right: 50px; font-size: 34px; font-weight: 600; line-height: 1.5; letter-spacing: -.03em; color: var(--ink); word-break: keep-all; }
+.hx-tit strong { font-weight: inherit; color: var(--accent); }
+.hx-content { position: relative; padding-bottom: 100px; }
+.hx-item { position: relative; z-index: 3; display: flex; align-items: flex-start; justify-content: space-between; gap: 100px; padding-top: 100px; }
+.hx-year { width: 50%; position: relative; text-align: right; font-size: 40px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; color: var(--ink); }
+.hx-year::before { content: ""; position: absolute; top: 50%; right: -55px; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--accent); }
+.hx-desc { width: 50%; padding-top: 13px; }
+.hx-desc li { display: flex; align-items: flex-start; gap: 50px; font-size: 18px; line-height: 1.5; }
+.hx-desc li + li { margin-top: 60px; }
+.hx-m { flex: none; width: 30px; font-weight: 600; color: #2f2f2f; }
+.hx-desc dl { flex: 1; }
+.hx-desc dd { color: #666; word-break: keep-all; }
+.hx-desc dd + dd { margin-top: 10px; }
+.hx-item:nth-child(2n) { flex-direction: row-reverse; }
+.hx-item:nth-child(2n) .hx-year { text-align: left; }
+.hx-item:nth-child(2n) .hx-year::before { right: auto; left: -55px; }
+.hx-item:nth-child(2n) .hx-desc li { flex-direction: row-reverse; text-align: right; }
+@media (max-width: 1100px) {
+  .hx { gap: 36px; }
+  .hx-tab { width: 130px; }
+  .hx-tab a { font-size: 19px; }
+  .hx-tit { font-size: 28px; }
+  .hx-item { gap: 60px; padding-top: 72px; }
+  .hx-year { font-size: 32px; }
+  .hx-year::before { right: -35px; }
+  .hx-item:nth-child(2n) .hx-year::before { left: -35px; }
+  .hx-desc li { gap: 24px; font-size: 16px; }
+  .hx-desc li + li { margin-top: 40px; }
+}
+@media (max-width: 760px) {
+  .hx { display: block; padding-top: 0; }
+  .hx-tab { position: sticky; top: calc(var(--head-h) + 52px); z-index: 5; width: auto; margin: 0 -16px; padding: 14px 16px; background: #fff; border-bottom: 1px solid #eee; }
+  .hx-tab ul { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+  .hx-tab li + li { margin-top: 0; }
+  .hx-tab a { font-size: 16px; white-space: nowrap; }
+  .hx-wrap { padding-left: 26px; }
+  .hx-bar { left: 4px; }
+  .hx-group { padding-top: 40px; }
+  .hx-tit { width: auto; padding-right: 0; font-size: 24px; }
+  .hx-item, .hx-item:nth-child(2n) { display: block; padding-top: 44px; }
+  .hx-year, .hx-item:nth-child(2n) .hx-year { width: auto; text-align: left; font-size: 28px; }
+  .hx-year::before, .hx-item:nth-child(2n) .hx-year::before { right: auto; left: -27px; }
+  .hx-desc { width: auto; padding-top: 14px; }
+  .hx-desc li, .hx-item:nth-child(2n) .hx-desc li { flex-direction: row; text-align: left; gap: 16px; font-size: 15.5px; }
+  .hx-desc li + li { margin-top: 22px; }
+  .hx-content { padding-bottom: 40px; }
+}

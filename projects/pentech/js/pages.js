@@ -58,29 +58,26 @@ function initAbout() {
   }).join('');
   }
 
-  // 연혁: 세로 타임라인 (왼쪽에 시기 이름이 따라오고, 오른쪽에 연도별 내용 + 알맞은 사진)
+  // 연혁: 원래 펜테크 연혁 모양 — 왼쪽에 시기 탭(따라옴), 가운데 선을 두고 연도와 내용이 좌우로 번갈아 놓임
   if ($('#eraAll')) {
-    var tvPic = {
-      '2007': '<img class="tv-logo" src="images/hist/pentech-logo.png" alt="(주)펜테크 Paint Technology 로고" loading="lazy">',
-      '2012': '<img class="tv-patent" src="images/hist/patent.webp" alt="노출식 차열방수복합공법 특허증" loading="lazy">',
-      '2013': '<img class="tv-logo" src="images/hist/roof-guard.svg" alt="루프가드 ROOF GUARD 상표" loading="lazy">',
-      '2018': '<img class="tv-logo" src="images/hist/road-guard.svg" alt="로드가드 ROAD GUARD 상표" loading="lazy">',
-      '2023': '<img class="tv-ph" src="images/hd/s03_05.webp" alt="폴리우레아 시스템 시공 모습" loading="lazy">',
-      '2024': '<img class="tv-ph" src="images/hd/s03_02.webp" alt="월터가드 시공 모습" loading="lazy">',
-      '2025': '<img class="tv-ph" src="images/aireka-drone.webp" alt="에어레카 진단 드론" loading="lazy">'
-    };
-    $('#eraAll').innerHTML = '<div class="wrap"><div class="tv">' + HISTORY.map(function (e, i) {
-      var years = e.list.map(function (y) {
-        var pic = tvPic[y[0]] || '';
-        return '<article class="tv-yr rv"><b>' + y[0] + '</b><div class="tv-row' + (pic ? ' has-pic' : '') + '"><ul>' + y[1].map(function (m) {
-          return '<li><em>' + m[0] + '월</em><div>' + m.slice(1).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></li>';
-        }).join('') + '</ul>' + (pic ? '<div class="tv-pic">' + pic + '</div>' : '') + '</div></article>';
-      }).join('');
-      return '<section class="tv-era" id="era-' + i + '" aria-label="' + esc(e.era) + '">' +
-        '<div class="tv-ms"><small>PENTECH</small><h2>' + e.era + '</h2><p class="tv-years">' + e.years.replace(' ~ ', ' – ') + '</p><h3>' + esc(e.title) + '</h3></div>' +
-        '<div class="tv-nodecol"><i class="tv-node"></i></div>' +
-        '<div class="tv-list">' + years + '</div></section>';
+    $('#eraAll').innerHTML = '<div class="wrap hx"><nav class="hx-tab" aria-label="시기 선택"><ul>' + HISTORY.map(function (e, i) {
+      return '<li' + (i ? '' : ' class="on"') + '><a href="#era-' + i + '">' + e.years + '</a></li>';
+    }).join('') + '</ul></nav><div class="hx-wrap"><i class="hx-bar" aria-hidden="true"></i>' + HISTORY.map(function (e, i) {
+      return '<section class="hx-group" id="era-' + i + '" aria-label="' + esc(e.years) + '"><h3 class="hx-tit rv"><strong>PENTECH ' + e.era + '</strong><br>' + esc(e.title) + '</h3><div class="hx-content">' +
+        e.list.map(function (y) {
+          return '<div class="hx-item rv"><div class="hx-year">' + y[0] + '</div><div class="hx-desc"><ul>' + y[1].map(function (m) {
+            return '<li><span class="hx-m">' + m[0] + '</span><dl>' + m.slice(1).map(function (t) { return '<dd>' + esc(t) + '</dd>'; }).join('') + '</dl></li>';
+          }).join('') + '</ul></div></div>';
+        }).join('') + '</div></section>';
     }).join('') + '</div></div>';
+    var hxTabs = document.querySelectorAll('.hx-tab li'), hxGroups = document.querySelectorAll('.hx-group');
+    var hxOn = function () {
+      var cur = 0, line = window.innerHeight * 0.4;
+      hxGroups.forEach(function (g, i) { if (g.getBoundingClientRect().top < line) cur = i; });
+      hxTabs.forEach(function (li, i) { li.classList.toggle('on', i === cur); });
+    };
+    window.addEventListener('scroll', hxOn, { passive: true });
+    hxOn();
   }
 
   // 특허: 공법 페이지에 적힌 특허를 모두 모음
