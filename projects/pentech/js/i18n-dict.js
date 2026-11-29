@@ -342,6 +342,7 @@ window.EN_DICT = {
 "블로그 · 유튜브": "Blog · YouTube",
 "견적/협약 문의": "Quote / partnership inquiry",
 "견적·협약 문의": "Quote · partnership",
+"견적 · 협약 문의": "Quote · Partnership",
 "견적 · 협약 문의": "Quote · partnership",
 "자료실": "Downloads",
 "진단문의": "Inquiry",
