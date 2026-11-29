@@ -2203,3 +2203,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 @media (min-width: 761px) {
   body[data-page] .page-head .wrap { max-width: none; margin: 0; padding: 0 clamp(32px, 6vw, 110px); }
 }
+/* 배너 아래 48px 여백을 실제 여백으로 → 바로 아래 목차 탭(왜 문제인가 · 공법 개요…)은 첫 화면 밖, 스크롤하면 나타남 */
+@media (min-width: 761px) {
+  body[data-page] .page-head, body[data-page] .page-head.slim { margin-bottom: 48px; }
+}
