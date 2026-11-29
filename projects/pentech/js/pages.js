@@ -96,7 +96,7 @@ function initAbout() {
   function showOffice(i) {
     var o = OFFICES[i], q = encodeURIComponent(o.addr.replace('서해구', '서구'));
     $$('.office', offBox).forEach(function (b, bi) { b.setAttribute('aria-pressed', bi === i); });
-    map.src = 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed&hl=ko';
+    map.src = 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed&hl=' + (window.LANG === 'en' ? 'en' : 'ko');   // 영어 화면은 지도 글자도 영어
     map.title = T(o.name + ' 위치 지도');
     $('#naverLink').href = 'https://map.naver.com/p/search/' + encodeURIComponent(o.addr);
     $('#kakaoLink').href = 'https://map.kakao.com/?q=' + encodeURIComponent(o.addr);
