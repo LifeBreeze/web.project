@@ -2327,3 +2327,6 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 .btn-roofman { position: relative; overflow: hidden; isolation: isolate; padding-right: 64px; }
 .btn-roofman::before { content: ""; position: absolute; top: -4px; right: 4px; bottom: -30px; width: 70px; background: url(../images/roofman.webp?v=1) center top / contain no-repeat; filter: blur(.6px); opacity: .45; z-index: -1; transition: opacity .25s, filter .25s, transform .25s; pointer-events: none; }
 .btn-roofman:hover::before, .btn-roofman:focus-visible::before { opacity: 1; filter: none; transform: translateY(-2px); }
+
+/* 소식 > 유튜브 옥상남TV 카드: 제목 옆 옥상남 캐릭터 (글자 크기만큼) */
+.roofman-ic { display: inline-block; width: auto; height: 1.15em; margin-left: .3em; vertical-align: -0.18em; }
