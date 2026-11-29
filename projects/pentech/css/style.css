@@ -2308,3 +2308,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 .quick a:hover svg { transform: translateY(-2px); }
 .to-top { right: 32px; }
 @media (max-width: 760px) { .quick { display: none; } .to-top { right: 14px; } }
+
+/* 기술공법: 데이터 글 안의 줄바꿈(
+)을 그대로 보여 줌 (정의 글 · 문제 원인 설명 · 열화상 증명) */
+.define, #why .lead, .proof p { white-space: pre-line; }
