@@ -2340,3 +2340,13 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 
 /* 상담 띠(.cta): 오른쪽 빗금 없앰 */
 .cta::after { content: none; }
+
+/* 상담 띠(.cta): 오른쪽에 실제 현장 사진을 흐리게 — 왼쪽(글 쪽)으로 갈수록 파란 바탕에 녹아듦.
+   기본은 지붕 롤러 작업 사진, 공법 페이지는 tech.js가 --cta-img로 그 공법 사진을 넣음 */
+.cta::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; left: auto; width: min(56%, 900px);
+  background: var(--cta-img, url(../images/hd/s03_01.webp?v=3)) center 35% / cover no-repeat; opacity: .42;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 35%, #000 75%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 35%, #000 75%);
+  pointer-events: none; }
+@media (max-width: 760px) {
+  .cta::after { width: 100%; opacity: .18; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 70%); mask-image: linear-gradient(180deg, transparent 0%, #000 70%); }
+}
