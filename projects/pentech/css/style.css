@@ -2337,3 +2337,6 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 /* 홈 공법 찾기 탭: 선택된 버튼은 '루프가드 자세히' 버튼처럼 연보라 바탕 + 남색 테두리 · 글자 */
 .finder-tabs button[aria-selected="true"] { background: var(--navy-soft); border: 1.5px solid #171c61; color: #171c61; }
 .finder-tabs button[aria-selected="true"] b { color: #171c61; }
+
+/* 상담 띠(.cta): 오른쪽 빗금 없앰 */
+.cta::after { content: none; }
