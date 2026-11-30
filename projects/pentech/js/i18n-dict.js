@@ -268,6 +268,7 @@ window.EN_DICT = {
 "전국의 협약사를 지역으로 찾아 보세요.": "Find partner companies nationwide by region.",
 "협약을 맺고 싶은 업체는 협약 문의를 남겨 주세요.": "If you'd like to partner with us, leave a partnership inquiry.",
 "회사소개 자세히": "About us in detail",
+"회사소개 보기": "About Pentech",
 "특허 및 인증": "Patents and certifications",
 "기술공법 · 시공사례": "Technologies · Case Studies",
 "특허 공법으로 주거의 안전과": "Patented methods complete the safety of homes",
