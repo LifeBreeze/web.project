@@ -216,6 +216,20 @@ function patentBtn(x, group, techName) {
     '<b>' + esc(x[1]) + '</b><em>특허증 보기 →</em></span></button>';
 }
 
+/* 특허증 12장이 옆으로 천천히 흐르는 띠 (메인 · 특허 및 인증). 똑같은 줄을 두 번 이어 붙여 끊김 없이 돎, 누르면 크게 보기 */
+function certRoll(el) {
+  if (!el || typeof TECH === 'undefined') return;
+  var pats = [];
+  TECH.forEach(function (t) { (t.patents || []).forEach(function (x) { pats.push(x); }); });
+  function row(copy) {
+    return '<div class="cr-set"' + (copy ? ' aria-hidden="true"' : '') + '>' + pats.map(function (x) {
+      return '<button type="button" class="cr-item" data-lightbox data-src="' + esc(x[2]) + '" data-cap="' + esc('제 ' + x[0] + ' 호 · ' + x[1]) + '" data-group="cert-roll' + (copy ? '-b' : '') + '"' + (copy ? ' tabindex="-1"' : '') + '>' +
+        '<img src="' + esc(x[2]) + '" alt="' + (copy ? '' : esc(x[1])) + '" loading="lazy" width="120" height="170"></button>';
+    }).join('') + '</div>';
+  }
+  el.innerHTML = '<div class="cr-track">' + row(false) + row(true) + '</div>';
+}
+
 /* 영상 카드 */
 function vcard(id, showCat) {
   var v = videoById(id);

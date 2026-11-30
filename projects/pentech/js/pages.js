@@ -85,6 +85,7 @@ function initAbout() {
   $('#patentAll').innerHTML = TECH.map(function (t) {
     return t.patents.map(function (x) { return patentBtn(x, 'pat-all', t.name); }).join('');
   }).join('');
+  certRoll($('#certRoll'));   // 표 아래 특허증 흐르는 띠
   }
 
   // 회사 위치: 지도 + 네이버 지도
