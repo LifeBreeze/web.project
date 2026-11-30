@@ -83,7 +83,7 @@ table { border-collapse: collapse; width: 100%; }
 .gnb > li > a { padding: 8px 16px; font-weight: 700; font-size: 16.5px; display: flex; align-items: center; gap: 5px; letter-spacing: -.02em; }
 .gnb > li > a:hover, .gnb > li:focus-within > a { color: var(--accent); }
 .gnb > li > a[aria-current="page"] { color: var(--accent); }
-.gnb > li > a[aria-current="page"]::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: -1px; height: 3px; background: var(--accent); }
+.gnb > li > a[aria-current="page"]::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: -1px; height: 2.5px; background: var(--accent); }
 .gnb .caret { width: 9px; height: 9px; opacity: .5; }
 .sub { position: absolute; top: calc(100% - 8px); left: 0; min-width: 240px; padding: 10px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); box-shadow: 0 24px 40px -20px rgba(14,17,22,.35); opacity: 0; visibility: hidden; transform: translateY(6px); transition: .16s; }
 .gnb > li:hover .sub, .gnb > li:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
