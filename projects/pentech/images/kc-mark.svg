@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 400" fill="none" stroke="#1d2a6e" stroke-width="20" stroke-linejoin="miter">
+  <!-- KC 인증 마크 (수업용 시안에서 다시 그린 모양) -->
+  <rect x="10" y="10" width="62" height="380"/>
+  <path d="M128 10 H280 V72 H226 A128 128 0 0 0 226 328 H280 V390 H128 L98 200 Z"/>
+  <path d="M280 126 H232 A74 74 0 0 0 232 274 H280"/>
+</svg>

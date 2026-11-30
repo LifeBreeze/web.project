@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
+  <!-- 은색 판의 세로 결 (금속 헤어라인) -->
+  <filter id="n" x="0" y="0">
+    <feTurbulence type="fractalNoise" baseFrequency="1.4 0.012" numOctaves="2" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.12"/>
+  </filter>
+  <rect width="400" height="400" filter="url(#n)"/>
+</svg>
