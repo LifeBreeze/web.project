@@ -276,6 +276,7 @@ window.EN_DICT = {
 "아파트 지하주차장 바닥재 시공 모습": "Floor coating in an apartment underground car park",
 "환경표지 인증서 (루프가드 프리미엄)": "Eco-label certificate (Roof Guard Premium)",
 "인증서 보기": "View certificate",
+"특허 및 인증 전체 보기": "View all patents & certifications",
 "에어레카": "AIREKA",
 "등록 특허 13건 · 특허증 14장": "13 registered patents · 14 certificates",
 "노출식 차열 복합방수공법 (영문 특허증)": "Exposed heat-shielding composite waterproofing method (English certificate)",

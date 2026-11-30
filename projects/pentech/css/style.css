@@ -2421,3 +2421,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 @media (max-width: 980px) { .doc-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .doc-tabs { gap: 8px; } .doc-tabs button { padding: 14px 12px; } .doc-tabs button b { font-size: 16px; } .doc-tabs button span { display: none; } .doc-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; } }
 @media (prefers-reduced-motion: reduce) { .doc:hover .doc-im, .doc:focus-visible .doc-im { transform: none; } }
+
+/* 메인 특허증 띠 아래 가운데: 특허 및 인증 페이지로 가는 버튼 */
+.cert-roll-more { display: flex; justify-content: center; margin-top: 28px; }
+@media (max-width: 760px) { .cert-roll-more { margin-top: 20px; } }
