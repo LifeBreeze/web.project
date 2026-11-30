@@ -940,3 +940,10 @@ var CERT_DOCS = {
     ["제 24268 호", "No. 24268", "도막형 바닥재", "Coated flooring", "인증 기간 2024.05.06 – 2027.05.05", "Valid 2024.05.06 – 2027.05.05", "https://www.pentech.kr/upload/certification/1772094733_vmFUb0_0.webp"]
   ]
 };
+
+/* 공법 페이지에는 없지만 원래 사이트 인증 페이지에 있는 특허증 2장 (번호는 특허증에서 읽음)
+   [번호, 이름, 사진, 붙일 공법 id(같은 번호 뒤에 붙음), 공법 없을 때 표시 이름] */
+var PATENT_EXTRA = [
+  ['10-1134486', '노출식 차열 복합방수공법 (영문 특허증)', 'https://www.pentech.kr/upload/certification/1772094547_tXDus9_0.webp', 'roof'],
+  ['10-2977730', '건축물 외관 검사 시스템', 'images/cert-aireka.webp?v=1', '', '에어레카']
+];

@@ -80,11 +80,9 @@ function initAbout() {
     hxOn();
   }
 
-  // 특허: 공법 페이지에 적힌 특허를 모두 모음
+  // 특허: 공법 페이지에 적힌 특허 + 원래 사이트 인증 페이지에만 있는 특허증(영문 특허증 · 에어레카)
   if ($('#patentAll')) {
-  $('#patentAll').innerHTML = TECH.map(function (t) {
-    return t.patents.map(function (x) { return patentBtn(x, 'pat-all', t.name); }).join('');
-  }).join('');
+  $('#patentAll').innerHTML = allPatents().map(function (x) { return patentBtn(x, 'pat-all', x[3]); }).join('');
   certRoll($('#certRoll'));   // 표 아래 특허증 흐르는 띠
 
   // 특허증 · 상표등록증 · 환경표지 인증서 탭. 문서를 누르면 크게 보기

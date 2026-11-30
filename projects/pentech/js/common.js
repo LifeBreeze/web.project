@@ -216,11 +216,23 @@ function patentBtn(x, group, techName) {
     '<b>' + esc(x[1]) + '</b><em>특허증 보기 →</em></span></button>';
 }
 
-/* 특허증 12장이 옆으로 천천히 흐르는 띠 (메인 · 특허 및 인증). 똑같은 줄을 두 번 이어 붙여 끊김 없이 돎, 누르면 크게 보기 */
+/* 특허증 전체 목록: 공법별 특허 + PATENT_EXTRA(영문 특허증은 같은 번호 뒤에, 에어레카 특허는 맨 뒤). 각 항목 [번호, 이름, 사진, 공법 이름] */
+function allPatents() {
+  var extra = typeof PATENT_EXTRA !== 'undefined' ? PATENT_EXTRA : [], out = [];
+  TECH.forEach(function (t) {
+    (t.patents || []).forEach(function (x) {
+      out.push([x[0], x[1], x[2], t.name]);
+      extra.forEach(function (e) { if (e[3] === t.id && e[0] === x[0]) out.push([e[0], e[1], e[2], t.name]); });
+    });
+  });
+  extra.forEach(function (e) { if (!e[3]) out.push([e[0], e[1], e[2], e[4] || '']); });
+  return out;
+}
+
+/* 특허증이 옆으로 천천히 흐르는 띠 (메인 · 특허 및 인증). 똑같은 줄을 두 번 이어 붙여 끊김 없이 돎, 누르면 크게 보기 */
 function certRoll(el) {
   if (!el || typeof TECH === 'undefined') return;
-  var pats = [];
-  TECH.forEach(function (t) { (t.patents || []).forEach(function (x) { pats.push(x); }); });
+  var pats = allPatents();
   function row(copy) {
     return '<div class="cr-set"' + (copy ? ' aria-hidden="true"' : '') + '>' + pats.map(function (x) {
       return '<button type="button" class="cr-item" data-lightbox data-src="' + esc(x[2]) + '" data-cap="' + esc('제 ' + x[0] + ' 호 · ' + x[1]) + '" data-group="cert-roll' + (copy ? '-b' : '') + '"' + (copy ? ' tabindex="-1"' : '') + '>' +
