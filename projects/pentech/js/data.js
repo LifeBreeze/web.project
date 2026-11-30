@@ -923,3 +923,20 @@ var PARTNERS = [
   ["경기도", "한별이엔씨 주식회사", "031-5175-8022", "경기도 하남시 미사대로 540,제2층 제비씨02-040호  (덕풍동, 현대지식산업센터 한강미사2차(26BL))"],
   ["서울 금천구", "하나건설공사 주식회사", "02-2624-2000", "서울특별시 금천구 범안로 1130, 15층 1511-1호(가산동, 디지털엠파이어빌딩)"]
 ];
+
+
+/* 특허 및 인증 페이지 탭: 상표등록증 · 환경표지 인증서 (원래 사이트 인증 페이지 사진, 번호는 각 문서에 적힌 것)
+   [번호, 영문 번호, 이름, 영문 이름, 설명, 영문 설명, 사진] */
+var CERT_DOCS = {
+  tm: [
+    ["제 40-2398251 호", "No. 40-2398251", "로드가드", "Road Guard", "제02류 내약품도료 등 10건", "Class 02 · chemical-resistant paints and 9 more", "https://www.pentech.kr/upload/certification/1772094258_Jo2aXg_0.webp"],
+    ["제 40-2346323 호", "No. 40-2346323", "펜터가드", "Penter Guard", "제19류 건축용 발수재료 등 10건", "Class 19 · water-repellent building materials and 9 more", "https://www.pentech.kr/upload/certification/1772094245_0wHQWp_0.webp"],
+    ["제 40-2346322 호", "No. 40-2346322", "펜터가드", "Penter Guard", "제02류 건축용 도료 등 10건", "Class 02 · building paints and 9 more", "https://www.pentech.kr/upload/certification/1772094224_uVyJUD_0.webp"],
+    ["출원 제 4-2025-04237 호", "Application No. 4-2025-04237", "Mr. ROOF", "Mr. ROOF", "베트남 상표권 등록 확정", "Trademark confirmed in Vietnam", "https://www.pentech.kr/upload/certification/1793589194_EYoc7L_0.roof-%E1%84%89%E1%85%A1%E1%86%BC%E1%84%91%E1%85%AD%E1%84%80%E1%85%AF%E1%86%AB-%E1%84%87%E1%85%A6%E1%84%90%E1%85%B3%E1%84%82%E1%85%A1%E1%86%B7-png"]
+  ],
+  eco: [
+    ["제 28316 호", "No. 28316", "루프가드 프리미엄", "Roof Guard Premium", "인증 기간 2026.01.19 – 2029.01.18", "Valid 2026.01.19 – 2029.01.18", "https://www.pentech.kr/upload/certification/1772094747_lsIMli_0.webp"],
+    ["제 33876 호", "No. 33876", "폴리우레아", "Polyurea", "인증 기간 2025.09.15 – 2028.09.14", "Valid 2025.09.15 – 2028.09.14", "https://www.pentech.kr/upload/certification/1772094760_4Z5A9q_0.webp"],
+    ["제 24268 호", "No. 24268", "도막형 바닥재", "Coated flooring", "인증 기간 2024.05.06 – 2027.05.05", "Valid 2024.05.06 – 2027.05.05", "https://www.pentech.kr/upload/certification/1772094733_vmFUb0_0.webp"]
+  ]
+};

@@ -86,6 +86,36 @@ function initAbout() {
     return t.patents.map(function (x) { return patentBtn(x, 'pat-all', t.name); }).join('');
   }).join('');
   certRoll($('#certRoll'));   // 표 아래 특허증 흐르는 띠
+
+  // 특허증 · 상표등록증 · 환경표지 인증서 탭. 문서를 누르면 크게 보기
+  if (typeof CERT_DOCS !== 'undefined' && $('#docTabs')) {
+    var en = window.LANG === 'en';
+    var docType = { tm: en ? 'trademark registration' : '상표등록증', eco: en ? 'eco-label certificate' : '환경표지 인증서' };
+    ['tm', 'eco'].forEach(function (k) {
+      $('#' + k + 'Grid').innerHTML = CERT_DOCS[k].map(function (d) {
+        var num = en ? d[1] : d[0], name = en ? d[3] : d[2], sub = en ? d[5] : d[4];
+        var cap = name + ' ' + docType[k] + ' (' + num + ')';
+        return '<button type="button" class="doc" data-lightbox data-src="' + esc(d[6]) + '" data-cap="' + esc(cap) + '" data-group="doc-' + k + '">' +
+          '<span class="doc-im"><img src="' + esc(d[6]) + '" alt="' + esc(cap) + '" loading="lazy"></span>' +
+          '<small>' + esc(num) + '</small><b>' + esc(name) + '</b><em>' + esc(sub) + '</em></button>';
+      }).join('');
+    });
+    var dTabs = $('#docTabs');
+    var pick = function (b, focus) {
+      $$('[role=tab]', dTabs).forEach(function (x) {
+        var on = x === b;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        $('#' + x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) b.focus();
+    };
+    dTabs.addEventListener('click', function (e) { var b = e.target.closest('[role=tab]'); if (b) pick(b); });
+    dTabs.addEventListener('keydown', function (e) {
+      var list = $$('[role=tab]', dTabs), i = list.indexOf(document.activeElement), n = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (i < 0 || !n) return;
+      e.preventDefault(); pick(list[(i + n + list.length) % list.length], true);
+    });
+  }
   }
 
   // 회사 위치: 지도 + 네이버 지도
