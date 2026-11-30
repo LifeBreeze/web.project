@@ -2355,3 +2355,15 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 .cta .btn-line { background: #fff; border: 1.5px solid #171c61; color: #171c61; }
 .cta .btn-line:hover { background: #171c61; border-color: #171c61; color: #fff; }
 .cta .btn { box-shadow: 0 8px 20px -10px rgba(15, 27, 61, .45); }
+
+/* 메인 공법 찾기 아래: 특허증이 옆으로 천천히 흐르는 띠 (마우스를 올리거나 키보드로 고르면 멈춤) */
+.cert-roll { margin-top: 48px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+.cr-track { display: flex; width: max-content; animation: cert-roll 60s linear infinite; }
+.cert-roll:hover .cr-track, .cert-roll:focus-within .cr-track { animation-play-state: paused; }
+.cr-set { display: flex; gap: 18px; padding: 10px 18px 18px 0; }
+.cr-item { flex: none; width: 120px; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 22px -16px rgba(15, 27, 61, .45); transition: transform .25s, box-shadow .25s, border-color .25s; }
+.cr-item img { display: block; width: 100%; height: auto; aspect-ratio: 120 / 170; object-fit: cover; object-position: top; border-radius: 3px; }
+.cr-item:hover, .cr-item:focus-visible { transform: translateY(-4px); border-color: #171c61; box-shadow: 0 16px 28px -16px rgba(15, 27, 61, .55); }
+@keyframes cert-roll { to { transform: translateX(-50%); } }
+@media (max-width: 760px) { .cert-roll { margin-top: 32px; } .cr-item { width: 92px; } .cr-set { gap: 12px; padding-right: 12px; } }
+@media (prefers-reduced-motion: reduce) { .cert-roll { overflow-x: auto; } .cr-track { animation: none; } .cr-set[aria-hidden] { display: none; } }

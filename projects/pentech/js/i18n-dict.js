@@ -270,6 +270,7 @@ window.EN_DICT = {
 "회사소개 자세히": "About us in detail",
 "회사소개 보기": "About Pentech",
 "특허 및 인증": "Patents and certifications",
+"등록 특허증": "Registered patent certificates",
 "기술공법 · 시공사례": "Technologies · Case Studies",
 "특허 공법으로 주거의 안전과": "Patented methods complete the safety of homes",
 "건축물의 새로운 가치를 완성합니다": "and new value of buildings",
