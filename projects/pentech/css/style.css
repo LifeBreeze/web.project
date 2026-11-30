@@ -2389,7 +2389,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 /* 인증 카드: 남색 바탕 위 은색 판에 인증 마크 (KC 마크 판 모양을 따라 세 장 모두 같게) */
 .cc-ph.mark { aspect-ratio: 4 / 3; display: grid; place-items: center; background: radial-gradient(90% 75% at 50% 38%, #26398a 0%, #18266e 45%, #0c1546 100%); }
 .cc-plate { position: relative; height: 88%; aspect-ratio: 21 / 20; min-width: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6% 5% 5%; color: #1d2a6e; text-align: center;
-  background: url(../images/brushed.svg) 0 0 / 220px 220px, linear-gradient(98deg, #9fa5ae 0%, #c9cdd3 14%, #eef0f2 30%, #f9fafb 38%, #d3d6db 52%, #e9ebee 64%, #b8bcc4 82%, #a6abb4 100%);
+  background: url(../images/brushed.svg) center / 100% 100% no-repeat, linear-gradient(98deg, #9fa5ae 0%, #c9cdd3 14%, #eef0f2 30%, #f9fafb 38%, #d3d6db 52%, #e9ebee 64%, #b8bcc4 82%, #a6abb4 100%);
   box-shadow: 0 22px 36px -14px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .25), inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 0 rgba(0, 0, 0, .12); transition: transform .4s; }
 .cc-plate img { flex: none; width: auto; height: 62%; max-width: 80%; object-fit: contain; margin-bottom: 4%; }
 .cc-plate img.wide { height: 46%; margin: 4% 0 10%; }
