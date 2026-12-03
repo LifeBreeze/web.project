@@ -212,6 +212,7 @@ window.EN_DICT = {
 "1차 서비스 무료": "First-stage service free",
 "드론 + AI 외벽 진단": "Drone + AI facade inspection",
 "무료 진단 신청하기": "Apply for a free inspection",
+"출범식 영상 보기": "Watch the launch video",
 "경험 위에 데이터를, 보수 위에 책임을": "Data on top of experience, responsibility on top of repair",
 "경험 위에 데이터를,": "Data on top of experience,",
 "보수 위에 책임을": "responsibility on top of repair",

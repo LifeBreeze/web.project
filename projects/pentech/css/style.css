@@ -2458,6 +2458,8 @@ body[data-page="home"] .hero .hero-card.hero-50 .hero-words em { font-style: nor
 body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
 .hero .btn-ev { background: var(--amber); border-color: var(--amber); color: #0e1247; }
 .hero .btn-ev:hover { background: #fff; border-color: #fff; color: #0e1247; }
+/* 출범식 영상 보기 (유튜브 새 창): 다른 배너와 같은 흰 테두리 버튼 + 재생 삼각형 */
+.hero .btn-play .play { width: 0; height: 0; margin-right: 10px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
 @media (max-width: 760px) {
   .hero-50 .ev-badge { margin-bottom: 16px; font-size: 13.5px; padding: 6px 13px 6px 11px; }
   .hero-50 .ev-chips { margin-top: 16px; gap: 6px; }
