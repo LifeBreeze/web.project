@@ -2449,8 +2449,8 @@ body[data-page="home"] .hero .hero-card.hero-50 .hero-copy .lead { max-width: mi
 }
 
 /* 3번 슬라이드 이벤트 느낌: 호박색(--amber)은 이 배너에만 — 뱃지(깜빡이는 점) · 제목의 50 · 혜택 칩 · 채운 버튼 */
-/* 주황 뱃지 · 버튼: 밋밋하지 않게 — 노랑→주황 그라데이션, 위쪽 밝은 테, 은은한 주황 빛, 버튼엔 빛 한 줄이 지나감 */
-.hero-50 .ev-badge { display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; margin-bottom: 22px; padding: 8px 16px 8px 14px; border-radius: 99px; background: linear-gradient(135deg, #ffd65a 0%, #ffb81c 50%, #ff9820 100%); color: #0e1247; font-size: 15px; font-weight: 700; letter-spacing: -.01em; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px -6px rgba(255,160,30,.7); }
+/* 주황 뱃지 · 버튼: 노랑→주황 그라데이션(조금 차분한 밝기), 위쪽 밝은 테, 은은한 주황 빛 */
+.hero-50 .ev-badge { display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; margin-bottom: 22px; padding: 8px 16px 8px 14px; border-radius: 99px; background: linear-gradient(135deg, #efc04e 0%, #eba41c 50%, #e38a1e 100%); color: #0e1247; font-size: 15px; font-weight: 700; letter-spacing: -.01em; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 16px -8px rgba(230,140,30,.55); }
 .hero-50 .ev-badge i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #0e1247; }
 .hero-50 .ev-badge i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #0e1247; animation: evPing 1.8s ease-out infinite; }
 @keyframes evPing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
@@ -2458,11 +2458,9 @@ body[data-page="home"] .hero .hero-card.hero-50 .hero-words em { font-style: nor
 .hero-50 .ev-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
 .hero-50 .ev-chips li { padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.45); background: rgba(8,24,70,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 14.5px; font-weight: 600; }
 body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
-.hero .btn-ev { position: relative; overflow: hidden; padding-right: 12px; background: linear-gradient(135deg, #ffd65a 0%, #ffb81c 48%, #ff9820 100%); border-color: transparent; color: #0e1247; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 12px 30px -10px rgba(255,160,30,.75); }
-.hero .btn-ev::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); transform: skewX(-20deg); animation: evShine 3.6s ease-in-out infinite; pointer-events: none; }
-@keyframes evShine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+.hero .btn-ev { position: relative; overflow: hidden; padding-right: 12px; background: linear-gradient(135deg, #efc04e 0%, #eba41c 48%, #e38a1e 100%); border-color: transparent; color: #0e1247; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 12px 28px -12px rgba(230,140,30,.6); }
 .hero .btn-ev .arr { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 4px; border-radius: 50%; background: #0e1247; color: #ffc53d; font-size: 15px; }
-.hero .btn-ev:hover { background: linear-gradient(135deg, #ffe07a 0%, #ffc232 48%, #ffa62e 100%); border-color: transparent; color: #0e1247; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 18px 36px -10px rgba(255,160,30,.9); }
+.hero .btn-ev:hover { background: linear-gradient(135deg, #f5cb62 0%, #f2b02c 48%, #ea9628 100%); border-color: transparent; color: #0e1247; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 16px 32px -12px rgba(230,140,30,.75); }
 .hero .btn-ev { transition: background .18s, transform .18s, box-shadow .18s; }
 /* 출범식 영상 보기 (유튜브 새 창): 다른 배너와 같은 흰 테두리 버튼 + 재생 삼각형 */
 .hero .btn-play .play { width: 0; height: 0; margin-right: 10px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
@@ -2472,4 +2470,4 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
   .hero-50 .ev-chips li { font-size: 13px; padding: 5px 11px; }
   body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-50 .ev-badge i::after, .hero .btn-ev::after { animation: none; display: none; } .hero .btn-ev:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-50 .ev-badge i::after { animation: none; display: none; } .hero .btn-ev:hover { transform: none; } }
