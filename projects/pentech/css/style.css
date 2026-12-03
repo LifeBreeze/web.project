@@ -2429,3 +2429,21 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 /* 홈 3번 슬라이드: 에어레카 프로젝트 50 — 원래 메인 배너의 아파트 단지 항공 사진 */
 .hero-card.hero-50 { background-image: url("../images/hd/main/s01_02_pc.webp?v=1"); background-position: center 40%; }
 @media (max-width: 760px) { .hero-card.hero-50 { background-position: 62% 40%; } .hero-card.hero-50 .lead br { display: none; } }
+
+/* 3번 슬라이드 이벤트 느낌: 호박색(--amber)은 이 배너에만 — 뱃지(깜빡이는 점) · 제목의 50 · 혜택 칩 · 채운 버튼 */
+.hero-50 .ev-badge { display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; margin-bottom: 22px; padding: 8px 16px 8px 14px; border-radius: 99px; background: var(--amber); color: #0e1247; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.hero-50 .ev-badge i { width: 8px; height: 8px; border-radius: 50%; background: #0e1247; animation: evBlink 1.6s ease-in-out infinite; }
+@keyframes evBlink { 50% { opacity: .2; } }
+body[data-page="home"] .hero .hero-card.hero-50 .hero-words em { font-style: normal; color: var(--amber); font-size: 1.18em; line-height: 1; }
+.hero-50 .ev-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.hero-50 .ev-chips li { padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.45); background: rgba(8,24,70,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 14.5px; font-weight: 600; }
+body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
+.hero .btn-ev { background: var(--amber); border-color: var(--amber); color: #0e1247; }
+.hero .btn-ev:hover { background: #fff; border-color: #fff; color: #0e1247; }
+@media (max-width: 760px) {
+  .hero-50 .ev-badge { margin-bottom: 16px; font-size: 13.5px; padding: 6px 13px 6px 11px; }
+  .hero-50 .ev-chips { margin-top: 16px; gap: 6px; }
+  .hero-50 .ev-chips li { font-size: 13px; padding: 5px 11px; }
+  body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-50 .ev-badge i { animation: none; } }
