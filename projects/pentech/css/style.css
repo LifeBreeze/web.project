@@ -2427,29 +2427,19 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 @media (max-width: 760px) { .cert-roll-more { margin-top: 20px; } }
 
 /* 홈 3번 슬라이드: 에어레카 프로젝트 50 — 원래 메인 배너의 아파트 단지 항공 사진 */
-/* 배경: 에어레카 플랫폼 출범식 사진 (사용자가 준 영상 섬네일에서 자막 · 채널 로고 · 글상자가 없는 왼쪽 위만 잘라 Upscayl 4배)
-   발표자가 왼쪽에 있어서, 사진을 오른쪽으로 늘려 비슷한 파랑(#0d2470)으로 서서히 이어지게 만든 그림(2780×1064)을 씀.
-   글은 오른쪽 파란 부분에. 그림은 배너 높이에 맞추고 왼쪽에 붙임 → 아주 넓은 화면에서 남는 곳도 같은 파랑 */
-.hero-card.hero-50 { background: #0d2470 url("../images/hd/main/hero-project50.webp?v=2") left center / auto 100% no-repeat; }
+/* 배경: 사용자가 준 에어레카 그림 (드론 외벽 진단 · 도시 · 출범식 행사장 · 노트북 분석 화면, Upscayl 2배 → 2560px)
+   다른 배너와 같은 방식: 사진이 꽉 차고, 왼쪽을 어둡게 덮어 그 위에 글 */
+.hero-card.hero-50 { background-image: url("../images/hd/main/hero-project50.webp?v=5"); background-position: center 45%; }
+/* 그림이 복잡해서 글 뒤(왼쪽)를 다른 배너보다 조금 더 어둡게 */
 body[data-page="home"] .hero .hero-card.hero-50::before {
-  background: linear-gradient(180deg, rgba(8,24,70,.5) 0, rgba(8,24,70,0) 180px),
-    linear-gradient(0deg, rgba(8,24,70,.35) 0, rgba(8,24,70,0) 30%); }
-body[data-page="home"] .hero .hero-card.hero-50 .hero-copy { left: auto; right: clamp(32px, 6vw, 110px); bottom: 250px; width: min(600px, 44%); max-width: none; }
-.hero-card.hero-50 .lead br { display: none; }   /* 글 칸이 좁아 줄바꿈은 자연스럽게 */
-/* 눈금(오른쪽 아래)과 글이 겹치지 않게 글 칸을 위로 올림(bottom 250px) */
-body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: clamp(36px, 3.6vw, 62px); }
-html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: clamp(32px, 3.3vw, 56px); }
-@media (max-width: 1100px) and (min-width: 761px) {
-  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy { width: min(520px, 50%); }
-}
+  background: linear-gradient(180deg, rgba(8,24,70,.62) 0, rgba(8,24,70,0) 190px),
+    linear-gradient(90deg, rgba(8,24,70,.9) 0%, rgba(10,32,92,.76) 30%, rgba(10,32,92,.22) 50%, rgba(10,32,92,0) 64%),
+    linear-gradient(0deg, rgba(8,24,70,.5) 0, rgba(8,24,70,0) 38%); }
 @media (max-width: 760px) {
-  /* 휴대폰: 위쪽엔 발표자, 글은 아래쪽에 모음 */
-  .hero-card.hero-50 { background-size: cover; background-position: 6% 0; }
+  .hero-card.hero-50 { background-position: 22% center; }
+  .hero-card.hero-50 .lead br { display: none; }
   body[data-page="home"] .hero .hero-card.hero-50::before {
-    background: linear-gradient(180deg, rgba(8,24,70,.5) 0, rgba(8,24,70,.1) 22%, rgba(13,36,112,.7) 44%, rgba(13,36,112,.95) 62%, #0d2470 100%); }
-  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy { left: 22px; right: 22px; width: auto; justify-content: flex-end; bottom: 0; padding-bottom: 96px; }   /* 아래 고정 단추 줄(전화 · 견적 문의)에 버튼이 가리지 않게 */
-  body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: clamp(30px, 9vw, 42px); }
-  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: clamp(28px, 8vw, 38px); }
+    background: linear-gradient(180deg, rgba(8,24,70,.45) 0, rgba(8,24,70,.5) 30%, rgba(8,24,70,.8) 52%, rgba(8,24,70,.86) 100%); }
 }
 
 /* 3번 슬라이드 이벤트 느낌: 호박색(--amber)은 이 배너에만 — 뱃지(깜빡이는 점) · 제목의 50 · 혜택 칩 · 채운 버튼 */
