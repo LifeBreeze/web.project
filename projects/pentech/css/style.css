@@ -2455,6 +2455,8 @@ body[data-page="home"] .hero .hero-card.hero-50 .hero-copy .lead { max-width: mi
 .hero-50 .ev-badge i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #0e1247; animation: evPing 1.8s ease-out infinite; }
 @keyframes evPing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
 body[data-page="home"] .hero .hero-card.hero-50 .hero-words em { font-style: normal; color: var(--amber); font-size: 1.18em; line-height: 1; }
+/* 제목의 50도 아래 주황 버튼과 같은 노랑→주황 그라데이션 + 은은한 주황 빛 */
+body[data-page="home"] .hero .hero-card.hero-50 .hero-words em { background: linear-gradient(135deg, #efc04e 0%, #eba41c 48%, #e38a1e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; text-shadow: none; filter: drop-shadow(0 8px 18px rgba(230,140,30,.45)); padding-right: .04em; }
 .hero-50 .ev-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
 .hero-50 .ev-chips li { padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.45); background: rgba(8,24,70,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 14.5px; font-weight: 600; }
 body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
