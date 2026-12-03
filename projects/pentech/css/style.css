@@ -2473,3 +2473,10 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
   body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-50 .ev-badge i::after { animation: none; display: none; } .hero .btn-ev:hover { transform: none; } }
+
+/* 휴대폰 · 태블릿(980px 이하): KR | EN 을 로고 옆이 아니라 오른쪽 메뉴 버튼 바로 왼쪽으로 */
+@media (max-width: 980px) {
+  .head .wrap > .head-cta, body[data-page="home"] .head .wrap > .head-cta { margin-left: auto; margin-right: 0; justify-self: auto; }
+  .head .wrap > .burger { margin-left: 6px; }
+  .head .lang { margin: 0; }
+}
