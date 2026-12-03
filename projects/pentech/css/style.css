@@ -2425,3 +2425,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 /* 메인 특허증 띠 아래 가운데: 특허 및 인증 페이지로 가는 버튼 */
 .cert-roll-more { display: flex; justify-content: center; margin-top: 28px; }
 @media (max-width: 760px) { .cert-roll-more { margin-top: 20px; } }
+
+/* 홈 3번 슬라이드: 에어레카 프로젝트 50 — 원래 메인 배너의 아파트 단지 항공 사진 */
+.hero-card.hero-50 { background-image: url("../images/hd/main/s01_02_pc.webp?v=1"); background-position: center 40%; }
+@media (max-width: 760px) { .hero-card.hero-50 { background-position: 62% 40%; } .hero-card.hero-50 .lead br { display: none; } }
