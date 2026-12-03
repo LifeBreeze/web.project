@@ -2429,15 +2429,21 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 /* 홈 3번 슬라이드: 에어레카 프로젝트 50 — 원래 메인 배너의 아파트 단지 항공 사진 */
 /* 배경: 사용자가 준 에어레카 그림 (드론 외벽 진단 · 도시 · 출범식 행사장 · 노트북 분석 화면, Upscayl 2배 → 2560px)
    다른 배너와 같은 방식: 사진이 꽉 차고, 왼쪽을 어둡게 덮어 그 위에 글 */
-.hero-card.hero-50 { background-image: url("../images/hd/main/hero-project50.webp?v=5"); background-position: center 45%; }
+.hero-card.hero-50 { background-image: url("../images/hd/main/hero-project50.webp?v=7"); background-position: center 45%; }   /* 왼쪽: 에어레카 그림, 오른쪽(38%~끝): 출범식 사진(자막 · 채널 로고 뺌)을 크게 · 위아래는 그림의 천장 · 바닥과 섞어 이음, 색은 그림 톤에 맞춤 */
 /* 그림이 복잡해서 글 뒤(왼쪽)를 다른 배너보다 조금 더 어둡게 */
 body[data-page="home"] .hero .hero-card.hero-50::before {
   background: linear-gradient(180deg, rgba(8,24,70,.62) 0, rgba(8,24,70,0) 190px),
-    linear-gradient(90deg, rgba(8,24,70,.9) 0%, rgba(10,32,92,.76) 30%, rgba(10,32,92,.22) 50%, rgba(10,32,92,0) 64%),
+    linear-gradient(90deg, rgba(8,24,70,.9) 0%, rgba(10,32,92,.76) 26%, rgba(10,32,92,.25) 36%, rgba(10,32,92,0) 42%),   /* 오른쪽 출범식 사진(발표자)은 어둡게 덮지 않게 */
     linear-gradient(0deg, rgba(8,24,70,.5) 0, rgba(8,24,70,0) 38%); }
+/* 제목 끝(50)이 발표자 머리에 닿지 않게 이 배너만 조금 작게 */
+body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: clamp(36px, 3.6vw, 62px); }
+html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: clamp(34px, 3.3vw, 56px); }
+/* 설명 글도 발표자 쪽으로 넘어가지 않게 폭을 줄이고 줄바꿈은 자연스럽게 */
+body[data-page="home"] .hero .hero-card.hero-50 .hero-copy .lead { max-width: min(520px, 30vw); }
+.hero-card.hero-50 .lead br { display: none; }
 @media (max-width: 760px) {
   .hero-card.hero-50 { background-position: 22% center; }
-  .hero-card.hero-50 .lead br { display: none; }
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy .lead { max-width: none; }
   body[data-page="home"] .hero .hero-card.hero-50::before {
     background: linear-gradient(180deg, rgba(8,24,70,.45) 0, rgba(8,24,70,.5) 30%, rgba(8,24,70,.8) 52%, rgba(8,24,70,.86) 100%); }
 }
