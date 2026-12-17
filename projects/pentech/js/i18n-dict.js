@@ -1433,5 +1433,6 @@ window.EN_DICT = {
 "회사 소개, 시공 가능한 공법 · 지역, 원하시는 협약 내용을 적어 주세요.": "Tell us about your company, the methods and regions you cover, and the partnership you have in mind.",
 "진행 중인 이벤트": "Ongoing event",
 "에어레카 무료 진단도 함께 신청할게요": "Also apply for the free AIREKA inspection",
+"에어레카 프로젝트 50 신청하기": "Apply for AIREKA Project 50",
 "특허청": "KIPO"
 };
