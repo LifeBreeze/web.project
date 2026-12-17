@@ -17,9 +17,14 @@ function initCases() {
   var cats = ['all', 'roof', 'wall', 'floor'];
   bar.innerHTML = cats.map(function (c) {
     var n = c === 'all' ? VIDEOS.length : VIDEOS.filter(function (v) { return v[0] === c; }).length;
-    return '<button class="chip" aria-pressed="false" data-cat="' + c + '">' + (c === 'all' ? '전체' : VIDEO_CATS[c].split(' (')[0]) + '<span class="n">' + n + '</span></button>';
+    var name = c === 'all' ? '전체' : VIDEO_CATS[c].split(' (')[0];
+    // 휴대폰(760px 이하) 목차 바에 보여 줄 짧은 이름 (네 칸이 한 줄에 다 들어가게. PC는 원래 이름)
+    var mob = (window.LANG === 'en' ? { all: 'All', roof: 'Roofing', wall: 'Walls', floor: 'Flooring' } : { all: '전체', roof: '지붕 방수', wall: '외벽 보수', floor: '바닥재' })[c];
+    return '<button class="chip' + (mob ? ' has-m' : '') + '" aria-pressed="false" data-cat="' + c + '"><span class="cn">' + name + '</span>' +
+      (mob ? '<b class="cn-m" aria-hidden="true">' + mob + '</b>' : '') + '<span class="n">' + n + '</span></button>';
   }).join('');
-  function render(cat) {
+  var FOLD = 3;
+  function render(cat, fold) {
     $$('.chip', bar).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat); });
     var groups = [];
     VIDEOS.forEach(function (v) {
@@ -28,25 +33,101 @@ function initCases() {
       if (!g) { g = { key: key, cat: v[0], name: v[1], ids: [] }; groups.push(g); }
       g.ids.push(v[2]);
     });
-    box.innerHTML = groups.map(function (g) {
-      return '<section class="vgroup"><div class="vgroup-head"><h2>' + esc(g.name) + '</h2><span>' + esc(VIDEO_CATS[g.cat]) + ' · ' + g.ids.length + '편</span></div>' +
-        '<div class="vgrid">' + g.ids.map(function (id) { return vcard(id); }).join('') + '</div></section>';
+    // 공법별로 묶음: '루프가드 | 지붕방수' 부제목 아래에 세부 묶음(이름 + 영상들). 세부 묶음이 하나뿐인 공법은 세부 제목 없이 영상만
+    var FLOOR_TECH = { '주차장 (펜터가드)': 'penter', '로드가드 (관급)': 'road', '도막형 바닥재 (스텐실)': 'road', '폴리우레아 (관급)': 'poly' };
+    var SUB_NAME = { '로드가드 (관급)': '미끄럼방지 포장 (관급)' };
+    var methods = [];
+    groups.forEach(function (g) {
+      var tid = g.cat === 'floor' ? (FLOOR_TECH[g.name] || 'penter') : g.cat;
+      var m = methods.filter(function (x) { return x.id === tid; })[0];
+      if (!m) { m = { id: tid, t: TECH.filter(function (t) { return t.id === tid; })[0], groups: [] }; methods.push(m); }
+      m.groups.push(g);
+    });
+    box.innerHTML = methods.map(function (m) {
+      var n = m.groups.reduce(function (k, g) { return k + g.ids.length; }, 0), one = m.groups.length === 1;
+      var no = ('0' + (TECH.indexOf(m.t) + 1)).slice(-2);
+      return '<section class="vmethod" data-cat="' + m.groups[0].cat + '" id="vm-' + m.id + '"><div class="vmethod-head"><span class="vm-no" aria-hidden="true">' + no + '</span>' +
+        '<h2><b>' + esc(m.t.name) + '</b><span class="sep" aria-hidden="true"></span><span>' + esc(m.t.area) + '</span><span class="vm-n">' + n + '편</span></h2>' +
+        '</div>' +
+        m.groups.map(function (g) {
+          return '<div class="vgroup">' + (one ? '' : '<div class="vgroup-head"><h3>' + esc(SUB_NAME[g.name] || g.name) + '</h3><span>' + g.ids.length + '편</span></div>') +
+            '<div class="vgrid">' + g.ids.map(function (id, i) { return fold && i >= FOLD ? vcard(id).replace('<a class="vcard"', '<a class="vcard vfold"') : vcard(id); }).join('') + '</div>' +
+            (fold && g.ids.length > FOLD ? '<button type="button" class="vmore" aria-expanded="false"><span>더 보기</span> <b>+' + (g.ids.length - FOLD) + '</b></button>' : '') + '</div>';
+        }).join('') +
+        '<a class="vmethod-more" href="tech.html?id=' + m.id + '"><span><b>' + esc(m.t.name) + '</b> <span>공법 자세히 보기</span></span><span class="arr" aria-hidden="true">→</span></a></section>';
     }).join('');
   }
+  // 분류 바 — PC: 목차처럼 영상은 늘 전부 보이고, 누르면 그 공법으로 내려감 + 스크롤하면 지금 공법 표시
+  //          휴대폰: 거르기 — 누른 분류의 영상만 보이고(밑줄은 누른 항목에 고정), 세부 묶음마다 3편 + 더 보기
+  var PH = window.matchMedia('(max-width: 760px)');
+  var head = $('.head'), title = $('.cases-title');
+  var stick = bar.closest('.toc') || bar;   // 머리글 아래에 붙는 목차 띠
+  var cur = 'all';
+  function offset() { return (head ? head.getBoundingClientRect().bottom : 0) + (getComputedStyle(stick).position === 'sticky' ? stick.getBoundingClientRect().height : 0) + 16; }
+  function target(c) { return c === 'all' || PH.matches ? title : $('.vmethod[data-cat="' + c + '"]', box); }
+  // 지금 분류 밑줄: 하나의 막대가 누른(또는 지금 보는) 칸으로 미끄러져 감 (PC · 휴대폰 같음)
+  var ind = document.createElement('span'); ind.className = 'cases-ind'; ind.setAttribute('aria-hidden', 'true'); bar.appendChild(ind);
+  function placeInd() {
+    var on = $('.chip[aria-pressed="true"]', bar); if (!on || !on.offsetWidth) return;
+    ind.style.width = on.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    if (!ind.classList.contains('ready')) requestAnimationFrame(function () { requestAnimationFrame(function () { ind.classList.add('ready'); }); });   // 처음 자리 잡을 때는 미끄러지지 않게
+  }
+  window.addEventListener('resize', function () { ind.classList.remove('ready'); placeInd(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
+  function mark(c) { $$('.chip', bar).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cat') === c); }); placeInd(); }
+  function draw() { if (PH.matches) render(cur, true); else render('all', false); mark(cur); }   // 휴대폰: 어느 분류든 세부 묶음마다 3편 + 더 보기
+  var lock = false, idle; function unlock() { lock = false; spy(); }
+  function scrollTo(c, smooth) {
+    var t = target(c); if (!t) return;
+    var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - offset());
+    if (PH.matches && window.scrollY < top) return;   // 휴대폰: 이미 목록 위쪽에 있으면 그대로 (괜히 내려가지 않게)
+    lock = true; clearTimeout(idle); idle = setTimeout(unlock, 400);
+    window.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' });
+  }
+  // 휴대폰: 분류를 바꾸면 목록이 옆 페이지로 넘어가듯 밀려남 (오른쪽 분류 → 왼쪽으로, 왼쪽 분류 → 오른쪽으로)
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)'), sliding = null;
+  function slide(c, smooth) {
+    var dir = cats.indexOf(c) > cats.indexOf(cur) ? 1 : -1, list = box.parentNode;
+    mark(c); if (sliding) { sliding.cancel(); sliding = null; }
+    var out = list.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + (-dir * 28) + '%)', opacity: 0 }], { duration: 160, easing: 'cubic-bezier(.4,0,1,1)' });
+    sliding = out;
+    out.onfinish = function () {
+      cur = c; draw(); scrollTo(c, false);
+      sliding = list.animate([{ transform: 'translateX(' + (dir * 28) + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      sliding.onfinish = function () { sliding = null; };
+    };
+  }
+  function choose(c, smooth) {
+    if (smooth && PH.matches && c !== cur && list0.animate && !RM.matches) { slide(c, smooth); return; }
+    cur = c; draw(); scrollTo(c, smooth);
+  }
+  var list0 = box.parentNode;
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
-    var c = b.getAttribute('data-cat'); render(c);
+    var c = b.getAttribute('data-cat'); choose(c, true);
     history.replaceState(null, '', c === 'all' ? 'cases.html' : '#' + c);
   });
-  // 주소 끝의 #roof · #wall · #floor 를 읽어서 목록을 거른다. 메뉴를 같은 페이지에서 눌러도(hashchange) 바뀐다.
-  function fromHash(scroll) {
-    var h = location.hash.slice(1), c = cats.indexOf(h) > 0 ? h : 'all';
-    render(c);
-    if (scroll && cats.indexOf(h) > 0) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // 휴대폰 '전체'의 더 보기: 그 묶음의 나머지 영상을 펼침
+  box.addEventListener('click', function (e) {
+    var m = e.target.closest('.vmore'); if (!m) return;
+    $$('.vfold', m.parentNode).forEach(function (v) { v.classList.remove('vfold'); });
+    m.remove();
+  });
+  function spy() {
+    if (PH.matches) return;   // 휴대폰은 누른 항목에 고정
+    if (lock) { clearTimeout(idle); idle = setTimeout(unlock, 160); return; }   // 바를 눌러 내려가는 동안은 표시 고정, 스크롤이 멈추면 풀림
+    var y = offset() + 8, c = 'all';
+    $$('.vmethod', box).forEach(function (m) { if (m.getBoundingClientRect().top <= y) c = m.getAttribute('data-cat'); });
+    cur = c; mark(c);
   }
+  window.addEventListener('scroll', spy, { passive: true });
+  if (PH.addEventListener) PH.addEventListener('change', draw); else if (PH.addListener) PH.addListener(draw);
+  // 주소 끝 #roof · #wall · #floor (메뉴 · 공법 페이지에서 들어올 때): PC 는 그 공법으로 이동, 휴대폰은 그 분류만
+  function fromHash(smooth) { var h = location.hash.slice(1); if (cats.indexOf(h) > 0) choose(h, smooth); else { draw(); spy(); } }
   window.addEventListener('hashchange', function () { fromHash(true); });
-  fromHash(false);
-  if (cats.indexOf(location.hash.slice(1)) > 0) setTimeout(function () { bar.scrollIntoView({ block: 'start' }); }, 120);
+  draw();
+  setTimeout(function () { fromHash(false); }, 150);
 }
 
 /* ── 회사소개 ── */
@@ -61,7 +142,8 @@ function initAbout() {
   // 연혁: 원래 펜테크 연혁 모양 — 왼쪽에 시기 탭(따라옴), 가운데 선을 두고 연도와 내용이 좌우로 번갈아 놓임
   if ($('#eraAll')) {
     $('#eraAll').innerHTML = '<div class="wrap hx"><nav class="hx-tab" aria-label="시기 선택"><ul>' + HISTORY.map(function (e, i) {
-      return '<li' + (i ? '' : ' class="on"') + '><a href="#era-' + i + '">' + e.years + '</a></li>';
+      // PC는 연도(2024~2026), 휴대폰(760px 이하)은 시기 이름(Infinity …)
+      return '<li' + (i ? '' : ' class="on"') + '><a href="#era-' + i + '"><span class="hx-y">' + e.years + '</span><span class="hx-e" lang="en">' + e.era + '</span></a></li>';
     }).join('') + '</ul></nav><div class="hx-wrap"><i class="hx-bar" aria-hidden="true"></i>' + HISTORY.map(function (e, i) {
       return '<section class="hx-group" id="era-' + i + '" aria-label="' + esc(e.years) + '"><h3 class="hx-tit rv"><strong>PENTECH ' + e.era + '</strong><br>' + esc(e.title) + '</h3><div class="hx-content">' +
         e.list.map(function (y) {
@@ -83,6 +165,38 @@ function initAbout() {
   // 특허: 공법 페이지에 적힌 특허 + 원래 사이트 인증 페이지에만 있는 특허증(영문 특허증 · 에어레카)
   if ($('#patentAll')) {
   $('#patentAll').innerHTML = allPatents().map(function (x) { return patentBtn(x, 'pat-all', x[3]); }).join('');
+  // 특허증이 많아 쪽을 나눔: 한 쪽에 2줄(한 줄 2장이면 3줄, 휴대폰 한 줄 1장이면 5장). 크게 보기에서 ‹ › 로는 전체 특허증을 계속 넘김
+  (function () {
+    var grid = $('#patentAll'), pager = $('#patPager'), items = [].slice.call(grid.children), per = 0, page = 1;
+    if (!pager) return;
+    function perPage() {
+      var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      return cols >= 3 ? cols * 2 : cols === 2 ? 6 : 5;
+    }
+    function go(p, scroll) {
+      var pages = Math.ceil(items.length / per);
+      page = Math.min(Math.max(1, p), pages);
+      items.forEach(function (it, i) { it.hidden = i < (page - 1) * per || i >= page * per; });
+      var h = '<button type="button" aria-label="이전 쪽" ' + (page === 1 ? 'disabled' : '') + ' data-p="' + (page - 1) + '">‹</button>';
+      for (var i = 1; i <= pages; i++) h += '<button type="button" data-p="' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+      h += '<button type="button" aria-label="다음 쪽" ' + (page === pages ? 'disabled' : '') + ' data-p="' + (page + 1) + '">›</button>';
+      pager.innerHTML = h;
+      pager.hidden = pages < 2;
+      if (scroll) {
+        var tabs = $('#docTabs'), top = tabs.getBoundingClientRect().top;
+        if (top < 0) window.scrollTo({ top: top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 80) - 70, behavior: 'smooth' });
+      }
+    }
+    function fit() {
+      items.forEach(function (it) { it.hidden = false; });
+      var np = perPage();
+      if (np !== per) { var first = (page - 1) * per; per = np; go(Math.floor(first / per) + 1); }
+      else go(page);
+    }
+    pager.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !b.disabled) go(+b.getAttribute('data-p'), true); });
+    window.addEventListener('resize', fit);
+    fit();
+  })();
   certRoll($('#certRoll'));   // 표 아래 특허증 흐르는 띠
 
   // 특허증 · 상표등록증 · 환경표지 인증서 탭. 문서를 누르면 크게 보기
@@ -120,7 +234,7 @@ function initAbout() {
   if ($('#offices')) {
   var offBox = $('#offices'), map = $('#mapFrame');
   offBox.innerHTML = OFFICES.map(function (o, i) {
-    return '<button class="office" aria-pressed="' + (i === 0) + '" data-i="' + i + '"><b>' + o.name + '</b><span>' + o.addr + '</span></button>';
+    return '<button class="office" aria-pressed="' + (i === 0) + '" data-i="' + i + '"><b>' + o.name + '</b><span>' + addrText(o.addr) + '</span></button>';
   }).join('');
   function showOffice(i) {
     var o = OFFICES[i], q = encodeURIComponent(o.addr.replace('서해구', '서구'));
@@ -205,10 +319,38 @@ function initArticle() {
 /* ── 고객지원: 폼 · FAQ · 제안서 ── */
 function initContact() {
   // 견적 문의 폼 (시안: 아무것도 보내지 않음)
-  var sel = $('#f-tech');
-  sel.innerHTML = '<option value="">공법을 고르세요 (모르면 비워 두세요)</option>' + TECH.map(function (t) { return '<option value="' + t.id + '">' + t.name + ' — ' + t.area + '</option>'; }).join('') + '<option value="etc">잘 모르겠어요 · 진단 요청</option>';
-  var m = /[?&]tech=(\w+)/.exec(location.search); if (m) sel.value = m[1];
-  if (/[?&]kind=/.test(decodeURIComponent(location.search)) && /kind=협약/.test(decodeURIComponent(location.search))) { var kr = document.querySelector('input[name="kind"][value="협약"]'); if (kr) kr.checked = true; }
+  // 12-16: 관심 공법 고르기 대신 '어디가 문제인가요?' 칸. 공법 페이지에서 ?tech=roof 처럼 오면 그 부위를 미리 골라 둠
+  var PART = { roof: 'roof', wall: 'wall', penter: 'parking', road: 'road', poly: 'tank' };
+  var m = /[?&]tech=(\w+)/.exec(location.search), pc = m && PART[m[1]] && document.querySelector('input[name="part"][value="' + PART[m[1]] + '"]'); if (pc) pc.checked = true;
+  var km = /[?&]kind=([^&#]+)/.exec(decodeURIComponent(location.search)), kr = km && document.querySelector('input[name="kind"][value="' + km[1] + '"]'); if (kr) kr.checked = true;   // ?kind=협약
+  // 에어레카 프로젝트 50 이벤트: 메인 배너(?event=aireka)나 예전 주소(?kind=진단)로 오면 '함께 신청'을 미리 고름. 고르면 '외벽'도 같이 골라 줌
+  var evBox = $('#f-event');
+  if (/[?&](event=aireka|kind=%EC%A7%84%EB%8B%A8|kind=진단)/.test(location.search)) evBox.checked = true;
+  function evWall() { var w = document.querySelector('input[name="part"][value="wall"]'); if (evBox.checked && w) w.checked = true; }
+  evWall();
+  evBox.addEventListener('change', evWall);
+  // 에어레카 무료 진단을 함께 신청하거나 협약 문의면 회사 · 단지 이름, '이메일로 연락'이면 이메일을 꼭 받음 (별표 · '선택' 글씨도 바꿈)
+  function setReq(f, on) { if (on) f.setAttribute('data-req', ''); else { f.removeAttribute('data-req'); f.classList.remove('bad'); } $('.req', f).hidden = !on; $('.opt-label', f).hidden = on; }
+  // 협약 문의(함께 시공할 업체)는 건물 문제를 묻는 세 칸(부위 · 증상 · 건물 종류)을 숨기고, 회사명과 '문의 내용'을 꼭 받음
+  var MSG_PH = { case: '면적, 원하는 시기 등 편하게 적어 주세요.', partner: '회사 소개, 시공 가능한 공법 · 지역, 원하시는 협약 내용을 적어 주세요.' };
+  function syncReq() {
+    var kind = document.querySelector('input[name="kind"]:checked'), how = document.querySelector('input[name="contact"]:checked');
+    var partner = !!kind && kind.value === '협약', msgF = $('#msgField');
+    $$('.case-only', $('#inqForm')).forEach(function (f) { f.hidden = partner; });
+    setReq($('#orgField'), partner || evBox.checked);
+    setReq($('#mailField'), !!how && how.value === 'mail');
+    setReq(msgF, partner);
+    $('.lab-case', msgF).hidden = partner; $('.lab-partner', msgF).hidden = !partner;
+    $('#f-msg').placeholder = T(partner ? MSG_PH.partner : MSG_PH.case);
+  }
+  syncReq();
+  $('#inqForm').addEventListener('change', function (e) { if (e.target.name === 'kind' || e.target.name === 'contact' || e.target.name === 'event') syncReq(); });
+  // 사진 · 도면 첨부: 고른 파일 이름 보여 주기
+  var fileIn = $('#f-file'), fileName = $('#f-file-name');
+  fileIn.addEventListener('change', function () {
+    var n = fileIn.files.length;
+    fileName.textContent = !n ? T('고른 파일 없음') : n === 1 ? fileIn.files[0].name : window.LANG === 'en' ? fileIn.files[0].name + ' and ' + (n - 1) + ' more' : fileIn.files[0].name + ' 외 ' + (n - 1) + '개';
+  });
   /* 입력 검사: 빈 칸 · 이메일 형식 · 전화번호 자릿수 · 동의 체크. 틀린 칸에 'bad' 를 달고 첫 틀린 칸을 돌려줌 */
   function validate(scope) {
     var first = null;
@@ -221,6 +363,8 @@ function initContact() {
       f.classList.toggle('bad', bad);
       if (bad && !first) first = inp;
     });
+    var mf = $('#mailField', scope), mi = mf && $('input', mf);   // 이메일을 안 받아도, 적었다면 형식은 확인
+    if (mi && !mf.hasAttribute('data-req') && mi.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mi.value.trim())) { mf.classList.add('bad'); if (!first) first = mi; }
     return first;
   }
   function demoDone(msg) {
@@ -402,6 +546,19 @@ function initPartners() {
     var n = r === '전체' ? PARTNERS.length : PARTNERS.filter(function (p) { return region(p) === r; }).length;
     return '<button class="chip" aria-pressed="' + (r === '전체') + '" data-r="' + r + '">' + r + '<span class="n">' + n + '</span></button>';
   }).join('');
+  /* 휴대폰(760px 이하): 지역 버튼 대신 검색 칸 왼쪽의 지역 선택창 (PC는 버튼 그대로) */
+  var en = window.LANG === 'en';
+  var RG_EN = { '서울': 'Seoul', '인천': 'Incheon', '경기도': 'Gyeonggi', '대전': 'Daejeon', '대구': 'Daegu', '울산': 'Ulsan', '부산': 'Busan', '충청북도': 'North Chungcheong', '충청남도': 'South Chungcheong', '경상북도': 'North Gyeongsang', '경상남도': 'South Gyeongsang', '전라북도': 'North Jeolla' };
+  var sel = document.createElement('select');
+  sel.id = 'pRegionSel'; sel.className = 'region-sel'; sel.setAttribute('aria-label', en ? 'Filter by region' : '지역 선택');
+  sel.innerHTML = ['전체'].concat(regs).map(function (r) {
+    var n = r === '전체' ? PARTNERS.length : PARTNERS.filter(function (p) { return region(p) === r; }).length;
+    var name = r === '전체' ? (en ? 'All regions' : '지역 전체') : (en ? (RG_EN[r] || r) : r);
+    return '<option value="' + r + '">' + name + ' (' + n + ')</option>';
+  }).join('');
+  var searchLab = document.querySelector('.partner-tools .search');
+  if (searchLab) searchLab.parentNode.insertBefore(sel, searchLab);
+  sel.addEventListener('change', function () { var b = bar.querySelector('[data-r="' + sel.value + '"]'); if (b) b.click(); });
   /* PC: 검색 칸의 바로 윗줄 맨 끝 칩 두 개(예: 충청남도 · 경상북도)의 왼쪽 끝 ~ 오른쪽 끝과 같은 폭 · 같은 자리에 맞춤.
      (검색 칸이 칩 줄 맨 끝에 같이 있든, 아래 줄에 따로 있든 같은 규칙. 윗줄에 칩이 둘 미만이면 기본 260px) */
   function fitPartnerSearch() {
@@ -417,9 +574,9 @@ function initPartners() {
       var topY = Math.max.apply(null, above.map(function (c) { return c.getBoundingClientRect().top; }));
       var row = above.filter(function (c) { return Math.abs(c.getBoundingClientRect().top - topY) < 3; });
       if (row.length < 2) return false;
-      var a = row[row.length - 2].getBoundingClientRect(), b = row[row.length - 1].getBoundingClientRect(), br = box.getBoundingClientRect();
-      lab.style.flex = 'none'; lab.style.width = Math.round(b.right - a.left) + 'px';
-      lab.style.marginLeft = 'auto'; lab.style.marginRight = Math.max(0, Math.round(br.right - b.right)) + 'px';
+      var a = row[row.length - 2].getBoundingClientRect(), b = row[row.length - 1].getBoundingClientRect(), br = box.getBoundingClientRect(), k = lab.currentCSSZoom || 1;   // k: 화면 비율에 맞춰 키운 배율
+      lab.style.flex = 'none'; lab.style.width = Math.round((b.right - a.left) / k) + 'px';
+      lab.style.marginLeft = 'auto'; lab.style.marginRight = Math.max(0, Math.round((br.right - b.right) / k)) + 'px';
       return true;
     }
     var before = lab.getBoundingClientRect().top;
@@ -459,6 +616,7 @@ function initPartners() {
     var b = e.target.closest('.chip'); if (!b) return;
     cur = b.getAttribute('data-r'); page = 1;
     $$('.chip', bar).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    sel.value = cur;
     render();
   });
   q.addEventListener('input', function () { page = 1; render(); });

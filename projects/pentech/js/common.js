@@ -20,6 +20,8 @@ document.documentElement.classList.add('js');
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+/* 주소 화면 표시용: '27-1' 같은 번지가 '-' 뒤에서 줄이 나뉘지 않게 보이지 않는 연결 글자(U+2060)를 끼움. 복사 · 지도 검색에는 원래 주소를 씀 */
+function addrText(a) { var wj = String.fromCharCode(0x2060); return a.replace(/(\d)-(\d)/g, '$1' + wj + '-' + wj + '$2'); }
 function techById(id) { for (var i = 0; i < TECH.length; i++) if (TECH[i].id === id) return TECH[i]; return null; }
 function ytThumb(id) { return 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg'; }
 function videoById(id) { for (var i = 0; i < VIDEOS.length; i++) if (VIDEOS[i][2] === id) return VIDEOS[i]; return null; }
@@ -36,7 +38,7 @@ var ICON = {
 };
 
 var NAV = [
-  { key: 'tech', label: '기술공법', href: 'tech.html?id=roof', sub: TECH.map(function (t) { return [t.name, 'tech.html?id=' + t.id, t.area]; }) },
+  { key: 'tech', label: '기술공법', href: 'tech-all.html', sub: [['전체 공법', 'tech-all.html', '한눈에 보기']].concat(TECH.map(function (t) { return [t.name, 'tech.html?id=' + t.id, t.area]; })) },   // 12-14: 맨 위 '전체 공법'(다섯 공법을 한 페이지에)
   { key: 'cases', label: '시공사례', href: 'cases.html', sub: [['지붕방수', 'cases.html#roof', '루프가드'], ['외벽보수 · 방수', 'cases.html#wall', '월터가드'], ['바닥재', 'cases.html#floor', '펜터가드 외']] },
   { key: 'about', label: '회사소개', href: 'ceo.html', sub: [['CEO 인사말', 'ceo.html'], ['회사소개', 'company.html'], ['연혁', 'history.html'], ['비전 · ESG', 'vision.html'], ['특허 및 인증', 'cert.html'], ['회사 위치', 'location.html']] },
   { key: 'partner', label: '협력기업', href: 'partners.html', sub: [['협약사 리스트', 'partners.html#list'], ['협약 문의', 'contact.html?kind=협약#inquiry']] },
@@ -80,7 +82,7 @@ function buildChrome() {
   foot.className = 'foot';
   foot.innerHTML = '<div class="wrap">' +
     '<div>' + logoHTML() + '<p style="margin-top:16px;max-width:360px">건물의 상처를 발견하고, 치유하며, 오래도록 지켜냅니다. 지붕부터 외벽, 바닥, 지하주차장까지 — 건설보수 전문 기업 (주)펜테크.</p></div>' +
-    '<div><h4>찾아오시는 곳</h4><ul>' + OFFICES.map(function (o) { return '<li><b>' + o.name + '</b><br>' + o.addr + '</li>'; }).join('') + '</ul></div>' +
+    '<div><h4>찾아오시는 곳</h4><ul>' + OFFICES.map(function (o) { return '<li><b>' + o.name + '</b><br>' + addrText(o.addr) + '</li>'; }).join('') + '</ul></div>' +
     '<div><h4>고객 문의</h4><a class="big-tel" href="tel:' + PHONE + '">' + PHONE + '</a><ul><li><a href="contact.html#inquiry">견적 문의</a> · <a href="faq.html">자주 묻는 질문</a></li>' +
     '<li><a href="' + BLOG + '" target="_blank" rel="noopener">네이버 블로그</a> · <a href="' + YOUTUBE + '" target="_blank" rel="noopener">유튜브 옥상남TV</a></li></ul></div>' +
     '<p class="disc"><b>비공식 리디자인 시안</b> — 웹 수업 과제로 (주)펜테크 사이트의 내용을 그대로 두고 구성과 디자인만 새로 짠 화면입니다. 글과 사진의 저작권은 (주)펜테크에 있으며, 이 페이지의 문의 폼은 실제로 아무것도 보내지 않습니다. 원본: <a href="https://www.pentech.kr/kor/main/" target="_blank" rel="noopener">pentech.kr</a></p>' +
@@ -106,11 +108,43 @@ function buildChrome() {
   bar.innerHTML = '<a class="btn btn-line" href="tel:' + PHONE + '">' + ICON.phone + ' 전화</a><a class="btn btn-blue" href="contact.html#inquiry">견적 문의</a>';
   document.body.appendChild(bar);
 
+  // 휴대폰: 아래 전화 · 견적 문의 띠 대신 오른쪽 아래 둥근 버튼 하나. 누르면 자료실 · 견적 문의 · 전화 세 개가 위로 펼쳐짐
+  var qs = quick.querySelectorAll('svg');
+  var fab = document.createElement('div');
+  fab.className = 'qfab';
+  fab.innerHTML =
+    '<nav class="qfab-menu" id="qfabMenu" aria-label="' + T('빠른 메뉴') + '">' +
+      '<a href="spec.html"><span>자료실</span><i>' + qs[0].outerHTML + '</i></a>' +
+      '<a href="contact.html#inquiry"><span>견적 문의</span><i>' + qs[1].outerHTML + '</i></a>' +
+      '<a href="tel:' + PHONE + '"><span>전화</span><i>' + qs[2].outerHTML + '</i></a>' +
+    '</nav>' +
+    '<button type="button" class="qfab-btn" aria-expanded="false" aria-controls="qfabMenu" aria-label="' + T('문의 메뉴 열기') + '">' +
+      '<svg class="ic" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.5h-9l-4.5 3.5v-3.5h-1.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.5" cy="10.8" r="1.1" fill="currentColor"/><circle cx="12" cy="10.8" r="1.1" fill="currentColor"/><circle cx="15.5" cy="10.8" r="1.1" fill="currentColor"/></svg>' +
+      '<svg class="x" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
+    '</button>';
+  var dim = document.createElement('div'); dim.className = 'qfab-dim';
+  document.body.appendChild(dim); document.body.appendChild(fab);
+  var fabBtn = fab.querySelector('.qfab-btn');
+  // PC에서는 전화를 걸 수 없으니 '전화'는 고객지원 전화 안내로 (휴대폰은 바로 전화 걸기)
+  var fabTel = fab.querySelector('.qfab-menu a:last-child'), TELQ = window.matchMedia('(max-width: 760px)');
+  function telHref() { fabTel.setAttribute('href', TELQ.matches ? 'tel:' + PHONE : 'contact.html#call'); }
+  telHref(); if (TELQ.addEventListener) TELQ.addEventListener('change', telHref);
+  function setFab(open) {
+    fab.classList.toggle('open', open); dim.classList.toggle('show', open); document.body.classList.toggle('qfab-open', open);
+    fabBtn.setAttribute('aria-expanded', open); fabBtn.setAttribute('aria-label', T(open ? '문의 메뉴 닫기' : '문의 메뉴 열기'));
+    [].forEach.call(fab.querySelectorAll('.qfab-menu a'), function (a) { a.tabIndex = open ? 0 : -1; });
+  }
+  setFab(false);
+  fabBtn.addEventListener('click', function () { setFab(!fab.classList.contains('open')); });
+  dim.addEventListener('click', function () { setFab(false); });
+  fab.querySelector('.qfab-menu').addEventListener('click', function (e) { if (e.target.closest('a')) setFab(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fab.classList.contains('open')) { setFab(false); fabBtn.focus(); } });
+
   // ☰
   var burger = $('.burger', head);
   function setMenu(open) {
     burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', T(open ? '메뉴 닫기' : '메뉴 열기'));
-    mnav.classList.toggle('open', open); document.body.style.overflow = open ? 'hidden' : '';
+    if (open) mnav.scrollTop = 0; mnav.classList.toggle('open', open); document.documentElement.style.overflow = open ? 'hidden' : '';   // 스크롤 잠금은 html 에 (body 에 걸면 위에 붙는 머리글이 같이 밀려 올라감)
     document.body.classList.toggle('menu-open', open); topState();
     document.documentElement.style.setProperty('--note-h', '0px');   // 맨 위 안내 띠를 뺐으므로 0
   }
@@ -118,6 +152,19 @@ function buildChrome() {
   mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
 
   window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 500); }, { passive: true });
+
+  // 휴대폰 아래 전화 · 견적 문의 바: 아래로 읽어 내려갈 때는 숨기고, 위로 조금 올리거나 맨 위 · 맨 끝 근처에서는 다시 보여줌
+  var lastY = window.scrollY, barHidden = false;
+  function setBar(h) { if (h === barHidden) return; barHidden = h; bar.classList.toggle('hide', h); document.body.classList.toggle('mbar-hidden', h); }
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY, d = y - lastY;
+    var nearEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
+    if (y < 120 || nearEnd) setBar(false);
+    else if (d > 6) setBar(true);
+    else if (d < -6) setBar(false);
+    if (Math.abs(d) > 6 || y < 120 || nearEnd) lastY = y;   // 아주 작은 흔들림은 무시
+  }, { passive: true });
+  bar.addEventListener('focusin', function () { setBar(false); });   // 키보드로 들어오면 항상 보이게
 
   // 페이지 맨 위에서는 헤더를 투명하게 해서 배너 사진과 이어 보이게, 조금만 내려도 흰 헤더로
   function topState() {
@@ -176,14 +223,14 @@ function buildModal() {
   });
 }
 function openModal() { lastFocus = document.activeElement; modal.classList.add('open'); document.body.style.overflow = 'hidden'; setTimeout(function () { $('.modal-x', modal).focus(); }, 10); }
-function closeModal() { modal.classList.remove('open', 'photo'); placeX(); modalBox.innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+function closeModal() { modal.classList.remove('open', 'photo', 'wide'); placeX(); modalBox.innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
 function showImg(i) {
   gIndex = (i + gallery.length) % gallery.length;
   var b = gallery[gIndex];
   var nav = gallery.length > 1 ? '<button class="modal-nav prev" aria-label="이전 사진">' + ICON.prev + '</button><button class="modal-nav next" aria-label="다음 사진">' + ICON.next + '</button>' : '';
   modalBox.innerHTML = '<img' + (b.hasAttribute('data-lightbox') ? ' class="cert"' : '') + ' src="' + esc(b.getAttribute('data-src')) + '" alt="' + esc(b.getAttribute('data-cap')) + '">' + nav +
     '<p class="modal-cap">' + esc(b.getAttribute('data-cap')) + (gallery.length > 1 ? '<small>' + (gIndex + 1) + ' / ' + gallery.length + '</small>' : '') + '</p>';
-  modal.classList.add('photo'); placeX();
+  modal.classList.add('photo'); modal.classList.toggle('wide', !!b.closest('.diagram')); placeX();
 }
 /* 닫기(X)는 사진의 오른쪽 위 모서리 안쪽에 얹는다 (영상일 때는 위쪽 바깥) */
 function placeX() {
@@ -194,7 +241,9 @@ function placeX() {
     var box = x.parentNode, w = im.offsetWidth, h = im.offsetHeight, r = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : w / h;
     var vw = w / h > r ? h * r : w, vh = w / h > r ? h : w / r;
     var left = im.offsetLeft + (w - vw) / 2, top = im.offsetTop + (h - vh) / 2;
-    x.style.top = (top + 12) + 'px'; x.style.right = (box.clientWidth - left - vw + 12) + 'px';
+    var gapR = box.clientWidth - left - vw, xw = x.offsetWidth || 42, xh = x.offsetHeight || 42;
+    if (gapR >= xw + 10) { x.style.top = (top - xh - 6) + 'px'; x.style.right = (gapR - xw - 6) + 'px'; }   // 넓은 화면: 사진 바깥 오른쪽 위 대각선
+    else { x.style.top = (top - xh - 10) + 'px'; x.style.right = gapR + 'px'; }                              // 좁은 화면: 사진 바깥 위, 오른쪽 끝에 맞춤
   }
   if (im.complete && im.naturalWidth) set(); else im.addEventListener('load', set);
 }
@@ -284,19 +333,71 @@ function reveal() {
 
 /* 페이지 안 목차: 지금 보는 구역 표시 */
 function tocSpy() {
-  var links = $$('.toc a');
+  var links = $$('.toc a').filter(function (a) { return !a.closest('.toc-tech'); });   // 공법 고르기 목록(휴대폰)은 구역 표시에서 뺌
   if (!links.length) return;
   var secs = links.map(function (a) { var h = a.getAttribute('href'); return h.charAt(0) === '#' ? document.getElementById(h.slice(1)) : null; });   // 다른 페이지로 가는 링크는 건너뜀
   var first = 0; for (var k = 0; k < secs.length; k++) { if (secs[k]) { first = k; break; } }
+  /* 휴대폰 펼침 목차(기술공법): ∨ 단추로 목록 열고 닫기, 항목을 누르거나 바깥을 누르면 닫힘 */
+  var drop = document.querySelector('.toc-drop'), curBtn = drop && drop.querySelector('.toc-cur'), curLab = curBtn && curBtn.querySelector('span');
+  var tech = drop && drop.querySelector('.toc-tech'), techBtn = tech && tech.querySelector('.toc-tbtn');
+  // 펼친 목록 글자를 지금 항목 이름 글자 바로 아래에 맞춤 (이름이 칸 가운데에 있어 이름이 바뀌면 시작점도 바뀜 → 그때마다 다시 잼)
+  /* 휴대폰 기술공법 목차: 공법 이름 · 구역 이름 아래를 오가는 파란 밑줄 하나.
+     누르면 누른 쪽, 안 누른 상태에서는 배너가 화면을 더 차지하면 공법 이름 아래, 본문으로 내려가면 구역 이름 아래로 미끄러짐 */
+  var ind = null, banner = document.querySelector('.page-head');
+  if (drop && curBtn) { ind = document.createElement('span'); ind.className = 'toc-ind'; ind.setAttribute('aria-hidden', 'true'); drop.querySelector('.wrap').appendChild(ind); }
+  function placeInd() {
+    if (!ind || !(techBtn || curBtn).offsetWidth) return;
+    var which;
+    if (!techBtn) which = curBtn;   // 전체 공법(휴대폰): 칸이 하나뿐
+    else if (tech.classList.contains('open')) which = techBtn;
+    else if (drop.classList.contains('open')) which = curBtn;
+    else {
+      var top = drop.getBoundingClientRect().top, vis = 0, room = window.innerHeight - top;
+      if (banner) { var b = banner.getBoundingClientRect(); vis = Math.max(0, Math.min(b.bottom, window.innerHeight) - Math.max(b.top, 0)); }
+      which = vis > room / 2 ? techBtn : curBtn;   // 화면에서 배너가 본문보다 크게 보이면 공법 이름 쪽
+    }
+    var cell = which === techBtn ? tech : curBtn, r = cell.getBoundingClientRect(), w = ind.parentNode.getBoundingClientRect(), k = ind.currentCSSZoom || 1;   /* k: 화면 비율에 맞춰 키운 배율, 잰 값을 나눠 되돌림 */   // 글자가 아니라 칸 폭에 맞춤
+    ind.style.width = Math.round(r.width / k) + 'px';
+    ind.style.transform = 'translateX(' + Math.round((r.left - w.left) / k) + 'px)';
+    if (!ind.classList.contains('ready')) requestAnimationFrame(function () { ind.classList.add('ready'); });   // 처음 자리 잡을 때는 미끄러지지 않게
+  }
+  function alignList() { if (drop && curLab) drop.style.setProperty('--cur-x', Math.round((curLab.getBoundingClientRect().left - drop.getBoundingClientRect().left) / (drop.currentCSSZoom || 1)) + 'px'); }
+  function setOpen(v) {
+    if (!drop) return;
+    if (v) alignList();
+    drop.classList.toggle('open', v); curBtn.setAttribute('aria-expanded', v); if (v) setTech(false); placeInd(); }
+  function setTech(v) {
+    if (!tech) return;
+    if (v) drop.style.setProperty('--tech-x', Math.round((techBtn.querySelector('span').getBoundingClientRect().left - drop.getBoundingClientRect().left) / (drop.currentCSSZoom || 1)) + 'px');   // 공법 목록 글자도 공법 이름 글자 바로 아래에서 시작
+    tech.classList.toggle('open', v); techBtn.setAttribute('aria-expanded', v); if (v) setOpen(false); placeInd(); }
+  if (curBtn) {
+    curBtn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!drop.classList.contains('open')); });
+    drop.querySelector('#tocList').addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    if (techBtn) techBtn.addEventListener('click', function (e) { e.stopPropagation(); setTech(!tech.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!drop.contains(e.target)) { setOpen(false); setTech(false); } });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (drop.classList.contains('open')) { setOpen(false); curBtn.focus(); }
+      if (tech && tech.classList.contains('open')) { setTech(false); techBtn.focus(); }
+    });
+  }
   function on() {
     var y = window.scrollY + window.innerHeight * 0.3, cur = first;
-    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top + window.scrollY <= y) cur = i;   /* 화면에 보이는 실제 위치로 (화면 비율에 맞춰 키운 구역도 맞게) */ });
     links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    if (curLab && links[cur]) { curLab.textContent = links[cur].textContent; alignList(); }
+    var lg = drop && drop.querySelector('.toc-logo img'), ln = links[cur] && links[cur].getAttribute('data-logo');   // 전체 공법(휴대폰): 로고도 지금 공법 것으로
+    if (lg && ln && lg.getAttribute('src') !== 'images/tech-logo/logo' + ln + '.svg') lg.setAttribute('src', 'images/tech-logo/logo' + ln + '.svg');   // 휴대폰 펼침 목차: 지금 항목 이름
+    placeInd();
     var act = links[cur]; if (act && act.parentNode.parentNode.scrollWidth > act.parentNode.parentNode.clientWidth) {
-      var ul = act.parentNode.parentNode; ul.scrollLeft = act.offsetLeft - 40;
+      var ul = act.parentNode.parentNode; var ar = act.getBoundingClientRect(), ur = ul.getBoundingClientRect(); ul.scrollLeft += (ar.left + ar.width / 2) - (ur.left + ur.width / 2);   // 지금 항목(누른 항목)을 바 가운데로
     }
   }
-  window.addEventListener('scroll', on, { passive: true }); on();
+  // 스크롤이 멈춘 뒤 · 사진이 다 뜬 뒤에도 한 번 더 맞춤 (한 번에 멀리 이동하거나 사진이 늦게 떠 위치가 밀릴 때 대비)
+  var _ts = 0;
+  window.addEventListener('scroll', function () { on(); clearTimeout(_ts); _ts = setTimeout(on, 150); }, { passive: true });
+  window.addEventListener('load', on); window.addEventListener('resize', on);
+  on();
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -306,7 +407,13 @@ document.addEventListener('DOMContentLoaded', function () {
   reveal();
   tocSpy();
   // 다른 페이지에서 #구역 으로 들어왔을 때, 내용이 그려진 뒤 다시 맞춰 이동
-  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 60); }
+  // 12-14: 부드러운 스크롤은 페이지를 막 그리는 중에 끊겨 맨 위에 머무는 일이 있어 바로(instant) 이동 + 사진까지 다 뜬 뒤 한 번 더 (그 사이 사용자가 직접 움직였으면 그대로 둠)
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) {
+    var moved = false, go = function () { if (moved) return; var cs = getComputedStyle(document.documentElement), pad = parseFloat(cs.scrollPaddingTop) || 0, mg = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+      window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - pad - mg), behavior: 'instant' }); };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true }); });
+    setTimeout(go, 60); window.addEventListener('load', function () { setTimeout(go, 30); });
+  } }
 });
 
 
@@ -315,10 +422,10 @@ document.addEventListener('click', function (e) {
   if (b && b.getAttribute('aria-pressed') !== 'true') setLang(b.getAttribute('data-l'));
 });
 
-/* 배너 사진(--banner)이 상대 주소면 css/ 폴더 기준으로 풀려서 안 보임 → 페이지 기준 절대 주소로 바꿔 둔다 */
+/* 배너 사진: HTML 에 style="--banner:url(상대 주소)" 로 두면 브라우저가 먼저 css/ 폴더 기준으로 찾아 404 가 났음(12-17).
+   그래서 주소는 data-banner 에만 적어 두고, 여기서 페이지 기준 절대 주소로 바꿔 --banner 에 넣는다 */
 (function () {
-  document.querySelectorAll('[style*="--banner"]').forEach(function (el) {
-    var m = /url\(['"]?([^'")]+)/.exec(el.style.getPropertyValue('--banner'));
-    if (m && !/^[a-z][a-z0-9+.-]*:/i.test(m[1])) el.style.setProperty('--banner', "url('" + new URL(m[1], location.href).href + "')");
+  document.querySelectorAll('[data-banner]').forEach(function (el) {
+    el.style.setProperty('--banner', "url('" + new URL(el.getAttribute('data-banner'), location.href).href + "')");
   });
 })();

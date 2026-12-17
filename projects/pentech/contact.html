@@ -3,17 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* 휴대폰(760px 이하)만 모바일 화면, 그보다 넓으면 모두 PC 화면. PC 화면은 1024px 폭이 기준이라 그보다 좁으면 통째로 줄여 보여 줌:
+   태블릿(짧은 변 600px 이상)은 화면 폭을 1024px로 잡고(viewport), PC 브라우저 창을 761~1023px로 좁혔을 때는 화면 전체를 같은 비율로 줄임(zoom) */(function(){var d=document.documentElement,m=document.querySelector('meta[name="viewport"]');function fit(){var a=screen.width,b=screen.height,s=Math.min(a,b),l=Math.max(a,b),w=window.matchMedia('(orientation: landscape)').matches?l:s,tab=s>=600&&w<1024&&('ontouchstart' in window||navigator.maxTouchPoints>0);if(m)m.setAttribute('content',tab?'width=1024':'width=device-width, initial-scale=1.0');var iw=window.innerWidth;var z=(!tab&&iw>760&&iw<1024)?iw/1024:1;d.style.zoom=z<1?z.toFixed(4):'';d.style.setProperty('--z',z.toFixed(4));}fit();window.addEventListener('orientationchange',function(){setTimeout(fit,80);});window.addEventListener('resize',fit);})();</script>
 <title>고객지원 — (주)펜테크 | 리디자인 시안</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261203-322">
+<link rel="stylesheet" href="css/style.css?v=20261217-m293">
 </head>
 <body data-page="contact">
 <main>
-  <section class="page-head slim" style="--banner:url('images/hd/contact/s01_bg.webp?v=1')">
+  <section class="page-head slim" data-banner="images/hd/contact/s01_bg.webp?v=1">
     <div class="wrap"><div>
       <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span>고객지원</span></nav>
-      <h1 class="rv-h"><small>SUPPORT</small>현장에 맞는 정확한 상담으로<br>최적의 시공 해법을 제안합니다</h1>
+      <h1 class="rv-h"><small>SUPPORT</small>현장에 맞는 정확한 상담으로 <br>최적의 시공 해법을 제안합니다</h1>
     </div></div>
   </section>
 
@@ -44,34 +46,67 @@
           </div>
           <span class="err">문의 종류를 골라 주세요.</span>
         </fieldset>
-        <div class="field full">
-          <label for="f-tech">관심 공법</label>
-          <select id="f-tech" name="tech"></select>
+        <div class="field full case-only ev-offer" id="evOffer">
+          <div class="ev-offer-txt">
+            <p class="ev-offer-tag">진행 중인 이벤트</p>
+            <p class="ev-offer-t"><span>에어레카 프로젝트</span> <em>50</em></p>
+            <p class="ev-offer-d"><span>드론과 AI로 외벽 균열을 찾아 드리는 에어레카 1차 서비스를</span> <span>선정된 50개 단지에 무료로 제공합니다.</span></p>
+            <ul class="ev-offer-chips">
+              <li>드론 + AI 외벽 진단</li>
+              <li>1차 서비스 무료</li>
+              <li>50개 단지 한정</li>
+            </ul>
+          </div>
+          <label class="ev-offer-check"><input type="checkbox" name="event" value="aireka50" id="f-event"><span>에어레카 무료 진단도 함께 신청할게요</span></label>
         </div>
+        <fieldset class="field full case-only">
+          <legend>어디가 문제인가요? <span class="opt-label">여러 개 골라도 돼요</span></legend>
+          <div class="picks"><label><input type="checkbox" name="part" value="roof"><span>지붕 · 옥상</span></label><label><input type="checkbox" name="part" value="wall"><span>외벽</span></label><label><input type="checkbox" name="part" value="parking"><span>지하주차장 바닥</span></label><label><input type="checkbox" name="part" value="road"><span>미끄러운 바닥</span></label><label><input type="checkbox" name="part" value="tank"><span>수조 · 특수 시설</span></label><label><input type="checkbox" name="part" value="unknown"><span>잘 모르겠음</span></label></div>
+        </fieldset>
+        <fieldset class="field full case-only">
+          <legend>어떤 증상인가요? <span class="opt-label">선택</span></legend>
+          <div class="picks"><label><input type="checkbox" name="symptom" value="s1"><span>꼭대기 층 천장에 물이 새요</span></label><label><input type="checkbox" name="symptom" value="s2"><span>옥상에 물이 고여요</span></label><label><input type="checkbox" name="symptom" value="s3"><span>외벽에 금이 갔어요</span></label><label><input type="checkbox" name="symptom" value="s4"><span>외벽에 하얀 가루 · 물 자국이 생겨요</span></label><label><input type="checkbox" name="symptom" value="s5"><span>주차장 바닥이 닳고 먼지가 날려요</span></label><label><input type="checkbox" name="symptom" value="s6"><span>바닥이 미끄러워요</span></label><label><input type="checkbox" name="symptom" value="etc"><span>기타</span></label></div>
+        </fieldset>
+        <fieldset class="field full case-only">
+          <legend>건물 종류 <span class="opt-label">선택</span></legend>
+          <div class="picks"><label><input type="radio" name="building" value="apt"><span>아파트 · 공동주택</span></label><label><input type="radio" name="building" value="factory"><span>공장 · 창고</span></label><label><input type="radio" name="building" value="commercial"><span>상가 · 빌딩</span></label><label><input type="radio" name="building" value="public"><span>학교 · 공공시설</span></label><label><input type="radio" name="building" value="etc"><span>기타</span></label></div>
+        </fieldset>
         <div class="field" data-req>
-          <label for="f-name">담당자명 <span class="req">*</span></label>
+          <label for="f-name">이름 <span class="req">*</span></label>
           <input id="f-name" name="name" autocomplete="name">
-          <span class="err">담당자 이름을 적어 주세요.</span>
-        </div>
-        <div class="field" data-req>
-          <label for="f-org">회사명 · 단지명 <span class="req">*</span></label>
-          <input id="f-org" name="org" autocomplete="organization" placeholder="예: OO아파트 관리사무소">
-          <span class="err">회사나 단지 이름을 적어 주세요.</span>
+          <span class="err">이름을 적어 주세요.</span>
         </div>
         <div class="field" data-req>
           <label for="f-tel">연락처 <span class="req">*</span></label>
           <input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
           <span class="err">연락 가능한 번호를 적어 주세요.</span>
         </div>
-        <div class="field" data-req>
-          <label for="f-mail">이메일 <span class="req">*</span></label>
+        <div class="field" id="orgField">
+          <label for="f-org">회사명 · 단지명 <span class="req" hidden>*</span><span class="opt-label">선택</span></label>
+          <input id="f-org" name="org" autocomplete="organization" placeholder="예: OO아파트 관리사무소">
+          <span class="err">회사나 단지 이름을 적어 주세요.</span>
+        </div>
+        <div class="field" id="mailField">
+          <label for="f-mail">이메일 <span class="req" hidden>*</span><span class="opt-label">선택</span></label>
           <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="name@example.com">
           <span class="err">이메일 형식을 확인해 주세요.</span>
         </div>
-        <div class="field full" data-req>
-          <label for="f-msg">문의 내용 <span class="req">*</span></label>
-          <textarea id="f-msg" name="msg" placeholder="건물 종류, 위치, 문제 부위(옥상 · 외벽 · 주차장 등), 면적을 알려 주시면 더 정확합니다."></textarea>
+        <fieldset class="field full">
+          <legend>연락 받을 방법 <span class="opt-label">선택</span></legend>
+          <div class="seg seg-3 seg-sm">
+            <label><input type="radio" name="contact" value="call" checked><span>전화</span></label>
+            <label><input type="radio" name="contact" value="sms"><span>문자</span></label>
+            <label><input type="radio" name="contact" value="mail"><span>이메일</span></label>
+          </div>
+        </fieldset>
+        <div class="field full" id="msgField">
+          <label for="f-msg"><span class="lab-case">더 남길 말</span><span class="lab-partner" hidden>문의 내용</span> <span class="req" hidden>*</span><span class="opt-label">선택</span></label>
+          <textarea id="f-msg" name="msg" placeholder="면적, 원하는 시기 등 편하게 적어 주세요."></textarea>
           <span class="err">문의 내용을 적어 주세요.</span>
+        </div>
+        <div class="field full">
+          <span class="flabel" id="f-file-l">사진 · 도면 첨부 <span class="opt-label">선택 · 사진이나 PDF</span></span>
+          <div class="file-pick"><input id="f-file" name="file" type="file" accept="image/*,.pdf" multiple aria-labelledby="f-file-l f-file-btn"><label for="f-file" id="f-file-btn" class="fbtn">파일 고르기</label><span class="file-name" id="f-file-name">고른 파일 없음</span></div>
         </div>
         <div class="policy" id="policy" tabindex="0" role="region" aria-label="개인정보 수집 동의 내용"></div>
         <div class="form-foot">
@@ -94,11 +129,11 @@
 
 </main>
 
-<script src="js/data.js?v=20261203-322"></script>
-<script src="js/common.js?v=20261203-322"></script>
-<script src="js/pages.js?v=20261203-322"></script>
-<script src="js/i18n-dict.js?v=20261203-322"></script>
-<script src="js/i18n-dict-content.js?v=20261203-322"></script>
-<script src="js/i18n.js?v=20261203-322"></script>
+<script src="js/data.js?v=20261217-m293"></script>
+<script src="js/common.js?v=20261217-m293"></script>
+<script src="js/pages.js?v=20261217-m293"></script>
+<script src="js/i18n-dict.js?v=20261217-m293"></script>
+<script src="js/i18n-dict-content.js?v=20261217-m293"></script>
+<script src="js/i18n.js?v=20261217-m293"></script>
 </body>
 </html>

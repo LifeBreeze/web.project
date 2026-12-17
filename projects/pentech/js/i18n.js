@@ -25,7 +25,7 @@
     [/^현장 상태를 보고 (.+)가 맞는지부터 정직하게 말씀드립니다\.$/, function (m) { var v = tr(m[1]); return v == null ? null : "We look at the site's condition and honestly tell you first whether " + v + ' is the right fit.'; }]
   ];
 
-  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function norm(s) { return s.split(String.fromCharCode(0x2060)).join('').replace(/\s+/g, ' ').trim(); }   // 줄바꿈 막는 보이지 않는 글자(주소 '27-1' 등)는 빼고 찾음
 
   // 이름 + 말머리/말꼬리로 만든 문구 ("루프가드 자세히", "옥상 · 지붕 문제라면" ...)
   var AFFIX = [
